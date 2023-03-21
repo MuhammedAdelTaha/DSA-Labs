@@ -74,8 +74,7 @@ public class Main {
                     } else {
                         System.out.println(RED + arrayList.size() + " Words failed to be inserted" + RESET);
                         try {
-                            FileWriter fileWriter = new FileWriter(
-                                    "D:\\CSE\\Java\\DS2WorkBench\\DSA-Labs\\Lab 1\\Ali Implementation\\log.txt");
+                            FileWriter fileWriter = new FileWriter("Lab 1\\log.txt"); // file path should be relative to working directory
                             PrintWriter printWriter = new PrintWriter(fileWriter);
 
                             for (String item : arrayList) {
@@ -97,8 +96,7 @@ public class Main {
                     } else {
                         System.out.println(RED + arrayList.size() + " Words failed to be deleted" + RESET);
                         try {
-                            FileWriter fileWriter = new FileWriter(
-                                    "D:\\CSE\\Java\\DS2WorkBench\\DSA-Labs\\Lab 1\\Ali Implementation\\log.txt");
+                            FileWriter fileWriter = new FileWriter("Lab 1\\log.txt"); // file path should be relative to working directory
                             PrintWriter printWriter = new PrintWriter(fileWriter);
                             for (String item : arrayList) {
                                 printWriter.println(item);
