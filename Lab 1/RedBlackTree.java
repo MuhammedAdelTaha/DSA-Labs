@@ -30,7 +30,7 @@ public class RedBlackTree<T extends Comparable<T>> implements IBinarySearchTree<
             return false;
 
         insert(element, root);
-        log();
+        // log();
         return true;
     }
 
@@ -40,7 +40,7 @@ public class RedBlackTree<T extends Comparable<T>> implements IBinarySearchTree<
             return false;
 
         delete(element, root);
-        log();
+        // log();
         return true;
     }
 
@@ -123,22 +123,22 @@ public class RedBlackTree<T extends Comparable<T>> implements IBinarySearchTree<
             
             // has at least one child
             RB_Node replacementNode;
-            if (root.right != nil) {
-                replacementNode = root.right;
-                while (replacementNode.left != nil)
-                    replacementNode = replacementNode.left;
-
-                root.data = replacementNode.data;
-                delete(replacementNode.data, root.right);
-                return;
-            }
-            else {
+            if (root.left != nil) {
                 replacementNode = root.left;
                 while (replacementNode.right != nil)
                     replacementNode = replacementNode.right;
 
                 root.data = replacementNode.data;
                 delete(replacementNode.data, root.left);
+                return;
+            }
+            else {
+                replacementNode = root.right;
+                while (replacementNode.left != nil)
+                    replacementNode = replacementNode.left;
+
+                root.data = replacementNode.data;
+                delete(replacementNode.data, root.right);
                 return;
             }
         }
@@ -223,14 +223,14 @@ public class RedBlackTree<T extends Comparable<T>> implements IBinarySearchTree<
 
         // sibling is red
         if (sibling.colour == RedBlackTree.RB_Node.Colour.red) {
-            sibling.colour = RedBlackTree.RB_Node.Colour.black;
-            node.parent.colour = RedBlackTree.RB_Node.Colour.red;
-            root.colour = RedBlackTree.RB_Node.Colour.black;
-
             if (node == node.parent.right)
                 rightRotate(node.parent);
             else
                 leftRotate(node.parent);
+            
+            sibling.colour = RedBlackTree.RB_Node.Colour.black;
+            node.parent.colour = RedBlackTree.RB_Node.Colour.red;
+            root.colour = RedBlackTree.RB_Node.Colour.black;
 
             deleteUpdate(node);
             return;
@@ -250,12 +250,12 @@ public class RedBlackTree<T extends Comparable<T>> implements IBinarySearchTree<
         
         RB_Node nearChild, farChild;
         if (node == node.parent.right) {
-            nearChild = sibling.left;
-            farChild = sibling.right;
-        }
-        else {
             nearChild = sibling.right;
             farChild = sibling.left;
+        }
+        else {
+            nearChild = sibling.left;
+            farChild = sibling.right;
         }
 
         // far child is red and near child is either red or black
