@@ -30,7 +30,7 @@ public class RedBlackTree<T extends Comparable<T>> implements IBinarySearchTree<
             return false;
 
         insert(element, root);
-        log();
+//        log();
         return true;
     }
 
@@ -40,7 +40,7 @@ public class RedBlackTree<T extends Comparable<T>> implements IBinarySearchTree<
             return false;
 
         delete(element, root);
-        log();
+//        log();
         return true;
     }
 
@@ -337,24 +337,24 @@ public class RedBlackTree<T extends Comparable<T>> implements IBinarySearchTree<
     } 
 
     public void log() {
-        log(root);
-        System.out.println("---------------------------------------------------------");
+//        log(root);
+//        System.out.println("---------------------------------------------------------");
     }
 
     private void log(RB_Node root) {
-        if (root == null)
-            return;
-
-        System.out.println("Data: " + root.data);
-        System.out.println("Colour: " + (root.colour == RedBlackTree.RB_Node.Colour.red ? "red\n\n" : "black\n\n"));
-        
-        if (root.left != null && root.left != nil) {
-            System.out.println(root.data + "'s left: ");
-            log(root.left);
-        }
-        if (root.right != null && root.right != nil) {
-            System.out.println(root.data + "'s right: ");
-            log(root.right);
-        }
+//        if (root == null)
+//            return;
+//
+//        System.out.println("Data: " + root.data);
+//        System.out.println("Colour: " + (root.colour == RedBlackTree.RB_Node.Colour.red ? "red\n\n" : "black\n\n"));
+//
+//        if (root.left != null && root.left != nil) {
+//            System.out.println(root.data + "'s left: ");
+//            log(root.left);
+//        }
+//        if (root.right != null && root.right != nil) {
+//            System.out.println(root.data + "'s right: ");
+//            log(root.right);
+//        }
     }
 }
