@@ -76,7 +76,7 @@ public class App {
                         System.out.println(RED + arrayList.size() + " Words failed to be inserted" + RESET);
                         try {
                             FileWriter fileWriter = new FileWriter(
-                                    "files/log.txt");
+                                    "Lab 1/files/log.txt");
                             PrintWriter printWriter = new PrintWriter(fileWriter);
 
                             for (String item : arrayList) {
@@ -99,7 +99,7 @@ public class App {
                         System.out.println(RED + arrayList.size() + " Words failed to be deleted" + RESET);
                         try {
                             FileWriter fileWriter = new FileWriter(
-                                    "files/log.txt");
+                                    "Lab 1/files/log.txt");
                             PrintWriter printWriter = new PrintWriter(fileWriter);
                             for (String item : arrayList) {
                                 printWriter.println(item);
