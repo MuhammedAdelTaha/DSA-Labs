@@ -332,11 +332,10 @@ public class RedBlackTree<T extends Comparable<T>> implements IBinarySearchTree<
     }
 
     private int height(RB_Node node) {
-        if (node.left == nil && node.right == nil) {
-            return 1;
-        }
+        if (node == nil)
+            return 0;
         return Math.max(height(node.left), height(node.right)) + 1;
-    } 
+    }
 
     public void log() {
         log(root);
