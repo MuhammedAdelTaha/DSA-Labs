@@ -4,13 +4,16 @@ public class AVL_Tree<T extends Comparable<T>> implements IBinarySearchTree<T> {
 
     private AVL_Node<T> root;
     private int size = 0;
+    private long lastOpTime;
 
     @Override
     public boolean insert(T element) {
         if (search(element))
             return false;
 
+        lastOpTime = System.nanoTime();
         root = insert(element, root);
+        lastOpTime -= System.nanoTime();
         size++;
         return true;
     }
@@ -20,14 +23,19 @@ public class AVL_Tree<T extends Comparable<T>> implements IBinarySearchTree<T> {
         if (!search(element))
             return false;
 
+        lastOpTime = System.nanoTime();
         root = delete(element, root);
+        lastOpTime -= System.nanoTime();
         size--;
         return true;
     }
 
     @Override
     public boolean search(T element) {
-        return search(element, root);
+        lastOpTime = System.nanoTime();
+        boolean check = search(element, root);
+        lastOpTime -= System.nanoTime();
+        return check;
     }
 
     @Override
@@ -38,6 +46,15 @@ public class AVL_Tree<T extends Comparable<T>> implements IBinarySearchTree<T> {
     @Override
     public int height() {
         return height(root);
+    }
+
+    @Override
+    public T getRoot() {
+        return root.getData();
+    }
+
+    public long getLastOpTime() {
+        return -lastOpTime;
     }
 
     private AVL_Node<T> insert(T data, AVL_Node<T> node) {

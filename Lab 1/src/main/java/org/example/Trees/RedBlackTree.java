@@ -25,13 +25,16 @@ public class RedBlackTree<T extends Comparable<T>> implements IBinarySearchTree<
     private RB_Node root;
     private RB_Node nil = new RB_Node(RedBlackTree.RB_Node.Colour.black);
     private int size;
+    private long lastOpTime;
 
     @Override
     public boolean insert(T element) {
         if (search(element))
             return false;
-
+            
+        lastOpTime = System.nanoTime();
         insert(element, root);
+        lastOpTime -= System.nanoTime();
         // log();
         return true;
     }
@@ -41,14 +44,19 @@ public class RedBlackTree<T extends Comparable<T>> implements IBinarySearchTree<
         if (!search(element))
             return false;
 
+        lastOpTime = System.nanoTime();
         delete(element, root);
+        lastOpTime -= System.nanoTime();
         // log();
         return true;
     }
 
     @Override
     public boolean search(T element) {
-        return search(element, root);
+        lastOpTime = System.nanoTime();
+        boolean check = search(element, root);
+        lastOpTime -= System.nanoTime();
+        return check;
     }
 
     @Override
@@ -59,6 +67,15 @@ public class RedBlackTree<T extends Comparable<T>> implements IBinarySearchTree<
     @Override
     public int height() {
         return height(root);
+    }
+
+    @Override
+    public T getRoot() {
+        return root.data;
+    }
+
+    public long getLastOpTime() {
+        return -lastOpTime;
     }
 
     private void insert(T element, RB_Node root) {

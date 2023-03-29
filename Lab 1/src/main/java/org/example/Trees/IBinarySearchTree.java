@@ -6,4 +6,5 @@ public interface IBinarySearchTree<T extends Comparable<T>> {
     public boolean search(T element);
     public int size();
     public int height();
+    public T getRoot();
 }
