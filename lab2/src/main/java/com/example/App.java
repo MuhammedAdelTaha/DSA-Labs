@@ -1,96 +1,143 @@
 package com.example;
 
 import java.util.*;
+import java.util.regex.Pattern;
+
 import com.example.Graph.Graph;
 
 class App{
+    public static final String RED = "\033[0;31m";
+    public static final String GREEN = "\033[0;32m";
+    public static final String RESET = "\033[0m";
+
+    private static final Pattern pattern = Pattern.compile("-?\\d+(\\.\\d+)?");
+
     public static void main(String[] args) {
+
         Scanner scanner = new Scanner(System.in);
-        System.out.println("Enter the file path:");
-        String filePath = scanner.nextLine();
+        System.out.println(GREEN + "Shortest path algorithms\n" + RESET);
+        System.out.println("Enter the graph file name:");
+        String filepath = scanner.nextLine();
+        Graph graph = new Graph(filepath);
+        System.out.println("\n");
 
-        Graph graph = new Graph(filePath);
-        graph.printGraph();
-        int v = graph.num_vertices();
+        while (true) {
+            int op = validateInput(scanner, "Select operation:\nFind shortest path -> 1\nCheck for a negative cycle -> 2\nExit -> 3", 1, 3);
+            System.out.println("\n");
 
-        /*
-         * example link :
-         * https://www.geeksforgeeks.org/shortest-path-in-a-directed-graph-by-dijkstras-
-         * algorithm/
-         * 4 5
-         * 0 1 1
-         * 0 2 4
-         * 1 2 2
-         * 1 3 6
-         * 2 3 3
-         */
-        int[] costs = new int[v];
-        String[] parents = new String[v];
-        int s;
-        System.out.println("Enter source node :");
-        s = scanner.nextInt();
-        graph.dijkstra(s, costs, parents);
+            if (op == 3)
+                break;
+            
+            switch (op) {
+                case 1: {
+                    int algorithm = validateInput(scanner, "Choose the algorithm to run:\nDijkstra -> 1\nBellman-Ford -> 2\nFloyd-Warshall -> 3", 1, 3);
+                    System.out.println("\n");
 
-        System.out.print("Cost from source node \" " + s + " \"to destinations = ");
-        for (int i = 0; i < v; i++) {
-            System.out.print(costs[i] + " ");
+                    // Dijkstra or Bellman-Ford
+                    if (algorithm == 1 || algorithm == 2) {
+                        int src = validateInput(scanner, "Enter the source node:", 0, graph.size() - 1);
+                        System.out.println("\n");
+
+                        int[] costs = new int[graph.size()];
+                        String[] parents = new String[graph.size()];
+                        if (algorithm == 1)
+                            graph.dijkstra(src, costs, parents);
+                        else
+                            graph.Bellman_ford(src, costs, parents);
+
+                        int subop = validateInput(scanner, "Enter query:\nFind length of path to node -> 1\nGet path to node -> 2", 1, 2);
+                        System.out.println("\n");
+
+                        int index = validateInput(scanner, "Enter the node index:", 0, graph.size() - 1);
+                        System.out.println("\n");
+                        switch (subop) {
+                            case 1: {
+                                System.out.println("Path from node " + src + " to node " + index + " = " + costs[index]);
+                                System.out.println("\n");
+                                break;
+                            }
+
+                            case 2: {
+                                System.out.println("Path from node " + src + " to node " + index + " is:");
+                                System.out.print(parents[index] + " " + index);
+                                System.out.println("\n");
+
+                                break;
+                            }
+                        }
+                    }
+
+                    // Floyd-Warshall
+                    if (algorithm == 3) {
+                        int[][] costs = new int[graph.size()][graph.size()];
+                        // String[] parents = new String[graph.size()];
+                        // graph.floydWarshall(parents);
+                    }
+                    break;
+                }
+    
+                case 2: {
+                    int algorithm = validateInput(scanner, "Choose the algorithm to run:\nBellman-Ford -> 1\nFloyd-Warshall -> 2", 1, 2);
+                    System.out.println("\n");
+
+                    switch (algorithm) {
+                        case 1: {
+                            int src = validateInput(scanner, "Enter the source node:", 0, graph.size() - 1);
+                            System.out.println("\n");
+                            
+                            int[] costs = new int[graph.size()];
+                            String[] parents = new String[graph.size()];
+
+                            if (graph.Bellman_ford(src, costs, parents))
+                                System.out.println(GREEN + "No negative cycles detected" + RESET);
+                            else
+                                System.out.println(RED + "Negative cycles detected" + RESET);
+
+                            break;
+                        }
+            
+                        case 2: {
+                            int[][] costs = new int[graph.size()][graph.size()];
+                            String[] parents = new String[graph.size()];
+
+                            // if (graph.floydWarshall(costs, parents))
+                            //     System.out.println(GREEN + "No negative cycles detected" + RESET);
+                            // else
+                            //     System.out.println(RED + "Negative cycles detected" + RESET);
+                            break;
+                        }
+                    }
+                    break;
+                }
+            }
         }
-        System.out.println();
-        for (int i = 0; i < v; i++) {
-            System.out.println("Parents of " + i + " is " + parents[i]);
+        scanner.close();
+    }
+
+    private static boolean isNumeric(String strNum) {
+        if (strNum == null) {
+            return false;
         }
-        System.out.println();
-        /*
-         * example link : https://www.javatpoint.com/bellman-ford-algorithm
-         * 4 5
-         * 0 2 5
-         * 0 1 4
-         * 2 1 7
-         * 1 3 7
-         * 3 2 -15
-         * int[] costs=new int[v];
-         * String[] parents=new String[v];
-         * int s;
-         * System.out.println("Enter source node :") ;
-         * s=scanner.nextInt();
-         * if(graph.Bellman_ford(s,costs,parents))
-         * System.out.println("graph has no negative cycle");
-         * else System.out.println("graph has negative cycle");
-         * for(int i=0;i<v;i++){
-         * System.out.println(i + ": "+costs[i]);
-         * }
-         * for(int i=0;i<v;i++){
-         * System.out.println("Parent of "+ i + " is  "+parents[i]);
-         * }
-         * 
-         */
+        return pattern.matcher(strNum).matches();
+    }
 
-        /*
-         * example link :https://www.geeksforgeeks.org/floyd-warshall-algorithm-dp-16/
-         * 4 4
-         * 0 1 5
-         * 0 3 10
-         * 1 2 3
-         * 2 3 1
-         * String[][] predessor= new String[v][v];
-         * if(graph.floydWarshall(predessor))
-         * System.out.println("graph has no negative cycle");
-         * else System.out.println("graph has negative cycle");
-         * for(int i=0;i<v;i++){
-         * for(int j=0;j<v;j++){
-         * System.out.print(graph.costs[i][j]+" ");
-         * }
-         * System.out.println();
-         * }
-         * for(int i=0;i<v;i++){
-         * for(int j=0;j<v;j++) {
-         * if (predessor[i][j] == "") continue;
-         * System.out.println("last parent edit path from ( " + i + "," + j + " ) is " +
-         * predessor[i][j] + " ");
-         * }
-         * }
-         * 
-         */
+    private static int validateInput(Scanner scanner, String msg, int min, int max) {
+        int integer;
+        while (true) {
+            System.out.println(msg);
+            String opString = scanner.nextLine();
+            if (isNumeric(opString)) {
+                integer = Integer.parseInt(opString);
 
+                if (integer >= min && integer <= max)
+                    break;
+                else
+                    System.out.println(RED + "Invalid input!" + RESET);
+            }
+            else
+                System.out.println(RED + "Invalid input!" + RESET);
+            System.out.println("\n");
+        }
+        return integer;
     }
 }
