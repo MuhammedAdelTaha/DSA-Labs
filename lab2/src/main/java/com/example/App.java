@@ -43,24 +43,26 @@ class App{
                         else
                             graph.Bellman_ford(src, costs, parents);
 
-                        int subop = validateInput(scanner, "Enter query:\nFind length of path to node -> 1\nGet path to node -> 2", 1, 2);
-                        System.out.println("\n");
+                        int subop = 0;
+                        while (subop != 3) {
+                            subop = validateInput(scanner, "Enter query:\nFind length of path to node -> 1\nGet path to node -> 2", 1, 2);
+                            System.out.println("\n");
 
-                        int index = validateInput(scanner, "Enter the node index:", 0, graph.size() - 1);
-                        System.out.println("\n");
-                        switch (subop) {
-                            case 1: {
-                                System.out.println("Path from node " + src + " to node " + index + " = " + costs[index]);
-                                System.out.println("\n");
-                                break;
-                            }
+                            int index = validateInput(scanner, "Enter the node index:", 0, graph.size() - 1);
+                            System.out.println("\n");
+                            switch (subop) {
+                                case 1: {
+                                    System.out.println("Path from node " + src + " to node " + index + " = " + GREEN + costs[index] + RESET);
+                                    System.out.println("\n");
+                                    break;
+                                }
 
-                            case 2: {
-                                System.out.println("Path from node " + src + " to node " + index + " is:");
-                                System.out.print(parents[index] + " " + index);
-                                System.out.println("\n");
-
-                                break;
+                                case 2: {
+                                    System.out.println("Path from node " + src + " to node " + index + " is:");
+                                    System.out.print(GREEN + parents[index] + " " + index + RESET);
+                                    System.out.println("\n");
+                                    break;
+                                }
                             }
                         }
                     }
@@ -68,8 +70,41 @@ class App{
                     // Floyd-Warshall
                     if (algorithm == 3) {
                         int[][] costs = new int[graph.size()][graph.size()];
-                        // String[] parents = new String[graph.size()];
-                        // graph.floydWarshall(parents);
+                        int[][] predecessors = new int[graph.size()][graph.size()];
+                        graph.floydWarshall(predecessors, costs);
+
+                        int subop = 0;
+                        while (subop != 3) {
+                            subop = validateInput(scanner, "Enter query:\nFind length of path to node -> 1\nGet path to node -> 2", 1, 2);
+                            System.out.println("\n");
+
+                            switch (subop) {
+                                case 1: {
+                                    int src = validateInput(scanner, "Enter the source node", 0, graph.size() - 1);
+                                    System.out.println("\n");
+
+                                    int dst = validateInput(scanner, "Enter the destination node", 0, graph.size() - 1);
+                                    System.out.println("\n");
+
+                                    System.out.println("Path from node " + src + " to node " + dst + " = " + GREEN + costs[src][dst] + RESET);
+                                    System.out.println("\n");
+                                    break;
+                                }
+
+                                case 2: {
+                                    int src = validateInput(scanner, "Enter the source node", 0, graph.size() - 1);
+                                    System.out.println("\n");
+
+                                    int dst = validateInput(scanner, "Enter the destination node", 0, graph.size() - 1);
+                                    System.out.println("\n");
+
+                                    System.out.println("Path from node " + src + " to node " + dst + " is:");
+                                    System.out.println(GREEN + graph.floydPath(predecessors, src, dst) + RESET);
+                                    System.out.println("\n");
+                                    break;
+                                }
+                            }
+                        }
                     }
                     break;
                 }
@@ -96,12 +131,12 @@ class App{
             
                         case 2: {
                             int[][] costs = new int[graph.size()][graph.size()];
-                            String[] parents = new String[graph.size()];
+                            int[][] predecessors = new int[graph.size()][graph.size()];
 
-                            // if (graph.floydWarshall(costs, parents))
-                            //     System.out.println(GREEN + "No negative cycles detected" + RESET);
-                            // else
-                            //     System.out.println(RED + "Negative cycles detected" + RESET);
+                            if (graph.floydWarshall(costs, predecessors))
+                                System.out.println(GREEN + "No negative cycles detected" + RESET);
+                            else
+                                System.out.println(RED + "Negative cycles detected" + RESET);
                             break;
                         }
                     }
