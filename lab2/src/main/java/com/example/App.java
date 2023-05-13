@@ -10,8 +10,6 @@ class App{
     public static final String GREEN = "\033[0;32m";
     public static final String RESET = "\033[0m";
 
-    private static final Pattern pattern = Pattern.compile("-?\\d+(\\.\\d+)?");
-
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
@@ -115,6 +113,7 @@ class App{
     }
 
     private static boolean isNumeric(String strNum) {
+        Pattern pattern = Pattern.compile("-?\\d+(\\.\\d+)?");
         if (strNum == null) {
             return false;
         }
