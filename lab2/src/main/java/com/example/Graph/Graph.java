@@ -56,10 +56,11 @@ public class Graph {
         pq.add(new Pair(0, S));
 
         while (pq.size() != 0) {
-            int dis = pq.peek().distance;
-            int node = pq.peek().node;
-            pq.remove();
 
+            Pair p = pq.poll();
+            int dis = p.distance;
+            int node = p.node;
+            
             int[] edges = graph[node];
             for (int i = 0; i < edges.length; i++) {
                 if (edges[i] == 1e8)
