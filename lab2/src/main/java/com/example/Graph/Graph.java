@@ -46,6 +46,7 @@ public class Graph {
 
     public void dijkstra(int S, int[] costs, String[] parents) {
         PriorityQueue<Pair> pq = new PriorityQueue<Pair>();
+        boolean[] visited = new boolean[costs.length];
 
         for (int i = 0; i < this.V; i++) {
             costs[i] = (int) 1e8;
@@ -59,18 +60,20 @@ public class Graph {
             int dis = pq.peek().distance;
             int node = pq.peek().node;
             pq.remove();
-
+            
             int[] edges = graph[node];
             for (int i = 0; i < edges.length; i++) {
                 if (edges[i] == 1e8)
                     continue;
-
-                if (dis + edges[i] < costs[i]) {
+                    
+                if (dis + edges[i] < costs[i] && !visited[i]) {
                     costs[i] = dis + edges[i];
                     parents[i] = parents[node] + " " + node;
                     pq.add(new Pair(costs[i], i));
                 }
             }
+            
+            visited[node] = true;
         }
     }
 
