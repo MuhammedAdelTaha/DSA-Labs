@@ -37,7 +37,7 @@ class App{
                         System.out.println("\n");
 
                         int[] costs = new int[graph.size()];
-                        String[] parents = new String[graph.size()];
+                        int[] parents = new int[graph.size()];
                         if (algorithm == 1)
                             graph.dijkstra(src, costs, parents);
                         else
@@ -119,7 +119,7 @@ class App{
                             System.out.println("\n");
                             
                             int[] costs = new int[graph.size()];
-                            String[] parents = new String[graph.size()];
+                            int[] parents = new int[graph.size()];
 
                             if (graph.Bellman_ford(src, costs, parents))
                                 System.out.println(GREEN + "No negative cycles detected" + RESET);
