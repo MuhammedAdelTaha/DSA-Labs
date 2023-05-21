@@ -379,382 +379,277 @@ public class AppTest
     }
 
     @Test
-    public void DijkAvg100()
+    public void avg100()
     {
         String fileName = "GraphTests/graph.txt";
 
-        long avgL = 0;
-        long avgM = 0;
-        long avgH = 0;
+        long avgdL = 0;
+        long avgdM = 0;
+        long avgdH = 0;
+
+        long avgbellmanL = 0;
+        long avgbellmanM = 0;
+        long avgbellmanH = 0;
+
+        long avgfloydL = 0;
+        long avgfloydM = 0;
+        long avgfloydH = 0;
 
         for (int i = 0; i < 100; i++) {
             GraphGenerator generator = new GraphGenerator(100, 0);
             Graph g = new Graph(fileName);
+
             int[] cost = new int[g.size()];
             long time = System.currentTimeMillis();
             g.dijkstra(0, cost, new int[g.size()]);
             time = System.currentTimeMillis() - time;
-            avgL += time;
+            avgdL += time;
+
+            cost = new int[g.size()];
+            time = System.currentTimeMillis();
+            g.dijkstra(0, cost, new int[g.size()]);
+            time = System.currentTimeMillis() - time;
+            avgbellmanL += time;
+
+            int[][] floydcosts = new int[g.size()][g.size()];
+            time = System.currentTimeMillis();
+            g.floydWarshall(new int[g.size()][g.size()], floydcosts);
+            time = System.currentTimeMillis() - time;
+            avgfloydL += time;
         }
 
         for (int i = 0; i < 100; i++) {
             GraphGenerator generator = new GraphGenerator(100, 0.5f);
             Graph g = new Graph(fileName);
+            
             int[] cost = new int[g.size()];
             long time = System.currentTimeMillis();
             g.dijkstra(0, cost, new int[g.size()]);
             time = System.currentTimeMillis() - time;
-            avgM += time;
+            avgdM += time;
+
+            cost = new int[g.size()];
+            time = System.currentTimeMillis();
+            g.dijkstra(0, cost, new int[g.size()]);
+            time = System.currentTimeMillis() - time;
+            avgbellmanM += time;
+
+            int[][] floydcosts = new int[g.size()][g.size()];
+            time = System.currentTimeMillis();
+            g.floydWarshall(new int[g.size()][g.size()], floydcosts);
+            time = System.currentTimeMillis() - time;
+            avgfloydM += time;
         }
 
         for (int i = 0; i < 100; i++) {
             GraphGenerator generator = new GraphGenerator(100, 1);
             Graph g = new Graph(fileName);
+            
             int[] cost = new int[g.size()];
             long time = System.currentTimeMillis();
             g.dijkstra(0, cost, new int[g.size()]);
             time = System.currentTimeMillis() - time;
-            avgH += time;
+            avgdH += time;
+
+            cost = new int[g.size()];
+            time = System.currentTimeMillis();
+            g.dijkstra(0, cost, new int[g.size()]);
+            time = System.currentTimeMillis() - time;
+            avgbellmanH += time;
+
+            int[][] floydcosts = new int[g.size()][g.size()];
+            time = System.currentTimeMillis();
+            g.floydWarshall(new int[g.size()][g.size()], floydcosts);
+            time = System.currentTimeMillis() - time;
+            avgfloydH += time;
         }
 
-        System.out.println((double)avgL / 1000 + " " + (double)avgM / 1000 + " " + (double)avgH / 1000);
+        System.out.println((double)avgdL / 100 + " " + (double)avgdM / 100 + " " + (double)avgdH / 100);
+        System.out.println((double)avgbellmanL / 100 + " " + (double)avgbellmanM / 100 + " " + (double)avgbellmanH / 100);
+        System.out.println((double)avgfloydL / 100 + " " + (double)avgfloydM / 100 + " " + (double)avgfloydH / 100);
     }
 
 
     @Test
-    public void DijkAvg1000()
+    public void avg1000()
     {
         String fileName = "GraphTests/graph.txt";
 
-        long avgL = 0;
-        long avgM = 0;
-        long avgH = 0;
+        long avgdL = 0;
+        long avgdM = 0;
+        long avgdH = 0;
+
+        long avgbellmanL = 0;
+        long avgbellmanM = 0;
+        long avgbellmanH = 0;
+
+        long avgfloydL = 0;
+        long avgfloydM = 0;
+        long avgfloydH = 0;
 
         for (int i = 0; i < 100; i++) {
             GraphGenerator generator = new GraphGenerator(1000, 0);
             Graph g = new Graph(fileName);
+
             int[] cost = new int[g.size()];
             long time = System.currentTimeMillis();
             g.dijkstra(0, cost, new int[g.size()]);
             time = System.currentTimeMillis() - time;
-            avgL += time;
+            avgdL += time;
+
+            cost = new int[g.size()];
+            time = System.currentTimeMillis();
+            g.dijkstra(0, cost, new int[g.size()]);
+            time = System.currentTimeMillis() - time;
+            avgbellmanL += time;
+
+            int[][] floydcosts = new int[g.size()][g.size()];
+            time = System.currentTimeMillis();
+            g.floydWarshall(new int[g.size()][g.size()], floydcosts);
+            time = System.currentTimeMillis() - time;
+            avgfloydL += time;
         }
 
         for (int i = 0; i < 100; i++) {
             GraphGenerator generator = new GraphGenerator(1000, 0.5f);
             Graph g = new Graph(fileName);
+            
             int[] cost = new int[g.size()];
             long time = System.currentTimeMillis();
             g.dijkstra(0, cost, new int[g.size()]);
             time = System.currentTimeMillis() - time;
-            avgM += time;
+            avgdM += time;
+
+            cost = new int[g.size()];
+            time = System.currentTimeMillis();
+            g.dijkstra(0, cost, new int[g.size()]);
+            time = System.currentTimeMillis() - time;
+            avgbellmanM += time;
+
+            int[][] floydcosts = new int[g.size()][g.size()];
+            time = System.currentTimeMillis();
+            g.floydWarshall(new int[g.size()][g.size()], floydcosts);
+            time = System.currentTimeMillis() - time;
+            avgfloydM += time;
         }
 
         for (int i = 0; i < 100; i++) {
             GraphGenerator generator = new GraphGenerator(1000, 1);
             Graph g = new Graph(fileName);
+            
             int[] cost = new int[g.size()];
             long time = System.currentTimeMillis();
             g.dijkstra(0, cost, new int[g.size()]);
             time = System.currentTimeMillis() - time;
-            avgH += time;
+            avgdH += time;
+
+            cost = new int[g.size()];
+            time = System.currentTimeMillis();
+            g.dijkstra(0, cost, new int[g.size()]);
+            time = System.currentTimeMillis() - time;
+            avgbellmanH += time;
+
+            int[][] floydcosts = new int[g.size()][g.size()];
+            time = System.currentTimeMillis();
+            g.floydWarshall(new int[g.size()][g.size()], floydcosts);
+            time = System.currentTimeMillis() - time;
+            avgfloydH += time;
         }
 
-        System.out.println((double)avgL / 1000 + " " + (double)avgM / 1000 + " " + (double)avgH / 1000);
+        System.out.println((double)avgdL / 100 + " " + (double)avgdM / 100 + " " + (double)avgdH / 100);
+        System.out.println((double)avgbellmanL / 100 + " " + (double)avgbellmanM / 100 + " " + (double)avgbellmanH / 100);
+        System.out.println((double)avgfloydL / 100 + " " + (double)avgfloydM / 100 + " " + (double)avgfloydH / 100);
     }
 
     @Test
-    public void DijkAvg10000()
+    public void avg10000()
     {
         String fileName = "GraphTests/graph.txt";
 
-        long avgL = 0;
-        long avgM = 0;
-        long avgH = 0;
+        long avgdL = 0;
+        long avgdM = 0;
+        long avgdH = 0;
+
+        long avgbellmanL = 0;
+        long avgbellmanM = 0;
+        long avgbellmanH = 0;
+
+        long avgfloydL = 0;
+        long avgfloydM = 0;
+        long avgfloydH = 0;
 
         for (int i = 0; i < 100; i++) {
             GraphGenerator generator = new GraphGenerator(10000, 0);
             Graph g = new Graph(fileName);
+
             int[] cost = new int[g.size()];
             long time = System.currentTimeMillis();
             g.dijkstra(0, cost, new int[g.size()]);
             time = System.currentTimeMillis() - time;
-            avgL += time;
+            avgdL += time;
+
+            cost = new int[g.size()];
+            time = System.currentTimeMillis();
+            g.dijkstra(0, cost, new int[g.size()]);
+            time = System.currentTimeMillis() - time;
+            avgbellmanL += time;
+
+            int[][] floydcosts = new int[g.size()][g.size()];
+            time = System.currentTimeMillis();
+            g.floydWarshall(new int[g.size()][g.size()], floydcosts);
+            time = System.currentTimeMillis() - time;
+            avgfloydL += time;
         }
 
         for (int i = 0; i < 100; i++) {
             GraphGenerator generator = new GraphGenerator(10000, 0.5f);
             Graph g = new Graph(fileName);
+            
             int[] cost = new int[g.size()];
             long time = System.currentTimeMillis();
             g.dijkstra(0, cost, new int[g.size()]);
             time = System.currentTimeMillis() - time;
-            avgM += time;
+            avgdM += time;
+
+            cost = new int[g.size()];
+            time = System.currentTimeMillis();
+            g.dijkstra(0, cost, new int[g.size()]);
+            time = System.currentTimeMillis() - time;
+            avgbellmanM += time;
+
+            int[][] floydcosts = new int[g.size()][g.size()];
+            time = System.currentTimeMillis();
+            g.floydWarshall(new int[g.size()][g.size()], floydcosts);
+            time = System.currentTimeMillis() - time;
+            avgfloydM += time;
         }
 
         for (int i = 0; i < 100; i++) {
             GraphGenerator generator = new GraphGenerator(10000, 1);
             Graph g = new Graph(fileName);
+            
             int[] cost = new int[g.size()];
             long time = System.currentTimeMillis();
             g.dijkstra(0, cost, new int[g.size()]);
             time = System.currentTimeMillis() - time;
-            avgH += time;
-        }
+            avgdH += time;
 
-        System.out.println((double)avgL / 1000 + " " + (double)avgM / 1000 + " " + (double)avgH / 1000);
-    }
-
-    @Test
-    public void BellmanAvg100()
-    {
-        String fileName = "GraphTests/graph.txt";
-
-        long avgL = 0;
-        long avgM = 0;
-        long avgH = 0;
-
-        for (int i = 0; i < 100; i++) {
-            GraphGenerator generator = new GraphGenerator(100, 0);
-            Graph g = new Graph(fileName);
-            int[] cost = new int[g.size()];
-            long time = System.currentTimeMillis();
-            g.Bellman_ford(0, cost, new int[g.size()]);
+            cost = new int[g.size()];
+            time = System.currentTimeMillis();
+            g.dijkstra(0, cost, new int[g.size()]);
             time = System.currentTimeMillis() - time;
-            avgL += time;
-        }
+            avgbellmanH += time;
 
-        for (int i = 0; i < 100; i++) {
-            GraphGenerator generator = new GraphGenerator(100, 0.5f);
-            Graph g = new Graph(fileName);
-            int[] cost = new int[g.size()];
-            long time = System.currentTimeMillis();
-            g.Bellman_ford(0, cost, new int[g.size()]);
+            int[][] floydcosts = new int[g.size()][g.size()];
+            time = System.currentTimeMillis();
+            g.floydWarshall(new int[g.size()][g.size()], floydcosts);
             time = System.currentTimeMillis() - time;
-            avgM += time;
+            avgfloydH += time;
         }
 
-        for (int i = 0; i < 100; i++) {
-            GraphGenerator generator = new GraphGenerator(100, 1);
-            Graph g = new Graph(fileName);
-            int[] cost = new int[g.size()];
-            long time = System.currentTimeMillis();
-            g.Bellman_ford(0, cost, new int[g.size()]);
-            time = System.currentTimeMillis() - time;
-            avgH += time;
-        }
-
-        System.out.println((double)avgL / 1000 + " " + (double)avgM / 1000 + " " + (double)avgH / 1000);
-    }
-
-    @Test
-    public void BellmanAvg1000()
-    {
-        String fileName = "GraphTests/graph.txt";
-
-        long avgL = 0;
-        long avgM = 0;
-        long avgH = 0;
-
-        for (int i = 0; i < 100; i++) {
-            GraphGenerator generator = new GraphGenerator(1000, 0);
-            Graph g = new Graph(fileName);
-            int[] cost = new int[g.size()];
-            long time = System.currentTimeMillis();
-            g.Bellman_ford(0, cost, new int[g.size()]);
-            time = System.currentTimeMillis() - time;
-            avgL += time;
-        }
-
-        for (int i = 0; i < 100; i++) {
-            GraphGenerator generator = new GraphGenerator(1000, 0.5f);
-            Graph g = new Graph(fileName);
-            int[] cost = new int[g.size()];
-            long time = System.currentTimeMillis();
-            g.Bellman_ford(0, cost, new int[g.size()]);
-            time = System.currentTimeMillis() - time;
-            avgM += time;
-        }
-
-        for (int i = 0; i < 100; i++) {
-            GraphGenerator generator = new GraphGenerator(1000, 1);
-            Graph g = new Graph(fileName);
-            int[] cost = new int[g.size()];
-            long time = System.currentTimeMillis();
-            g.Bellman_ford(0, cost, new int[g.size()]);
-            time = System.currentTimeMillis() - time;
-            avgH += time;
-        }
-
-        System.out.println((double)avgL / 1000 + " " + (double)avgM / 1000 + " " + (double)avgH / 1000);
-    }
-
-    @Test
-    public void BellmanAvg10000()
-    {
-        String fileName = "GraphTests/graph.txt";
-
-        long avgL = 0;
-        long avgM = 0;
-        long avgH = 0;
-
-        for (int i = 0; i < 100; i++) {
-            GraphGenerator generator = new GraphGenerator(10000, 0);
-            Graph g = new Graph(fileName);
-            int[] cost = new int[g.size()];
-            long time = System.currentTimeMillis();
-            g.Bellman_ford(0, cost, new int[g.size()]);
-            time = System.currentTimeMillis() - time;
-            avgL += time;
-        }
-
-        for (int i = 0; i < 100; i++) {
-            GraphGenerator generator = new GraphGenerator(10000, 0.5f);
-            Graph g = new Graph(fileName);
-            int[] cost = new int[g.size()];
-            long time = System.currentTimeMillis();
-            g.Bellman_ford(0, cost, new int[g.size()]);
-            time = System.currentTimeMillis() - time;
-            avgM += time;
-        }
-
-        for (int i = 0; i < 100; i++) {
-            GraphGenerator generator = new GraphGenerator(10000, 1);
-            Graph g = new Graph(fileName);
-            int[] cost = new int[g.size()];
-            long time = System.currentTimeMillis();
-            g.Bellman_ford(0, cost, new int[g.size()]);
-            time = System.currentTimeMillis() - time;
-            avgH += time;
-        }
-
-        System.out.println((double)avgL / 1000 + " " + (double)avgM / 1000 + " " + (double)avgH / 1000);
-    }
-
-    @Test
-    public void FloydAvg100()
-    {
-        String fileName = "GraphTests/graph.txt";
-
-        long avgL = 0;
-        long avgM = 0;
-        long avgH = 0;
-
-        for (int i = 0; i < 100; i++) {
-            GraphGenerator generator = new GraphGenerator(100, 0);
-            Graph g = new Graph(fileName);
-            int[][] cost = new int[g.size()][g.size()];
-            long time = System.currentTimeMillis();
-            g.floydWarshall(new int[g.size()][g.size()], cost);
-            time = System.currentTimeMillis() - time;
-            avgL += time;
-        }
-
-        for (int i = 0; i < 100; i++) {
-            GraphGenerator generator = new GraphGenerator(100, 0.5f);
-            Graph g = new Graph(fileName);
-            int[][] cost = new int[g.size()][g.size()];
-            long time = System.currentTimeMillis();
-            g.floydWarshall(new int[g.size()][g.size()], cost);
-            time = System.currentTimeMillis() - time;
-            avgM += time;
-        }
-
-        for (int i = 0; i < 100; i++) {
-            GraphGenerator generator = new GraphGenerator(100, 1);
-            Graph g = new Graph(fileName);
-            int[][] cost = new int[g.size()][g.size()];
-            long time = System.currentTimeMillis();
-            g.floydWarshall(new int[g.size()][g.size()], cost);
-            time = System.currentTimeMillis() - time;
-            avgH += time;
-        }
-
-        System.out.println((double)avgL / 1000 + " " + (double)avgM / 1000 + " " + (double)avgH / 1000);
-    }
-
-    @Test
-    public void FloydAvg1000()
-    {
-        String fileName = "GraphTests/graph.txt";
-
-        long avgL = 0;
-        long avgM = 0;
-        long avgH = 0;
-
-        for (int i = 0; i < 100; i++) {
-            GraphGenerator generator = new GraphGenerator(1000, 0);
-            Graph g = new Graph(fileName);
-            int[][] cost = new int[g.size()][g.size()];
-            long time = System.currentTimeMillis();
-            g.floydWarshall(new int[g.size()][g.size()], cost);
-            time = System.currentTimeMillis() - time;
-            avgL += time;
-        }
-
-        for (int i = 0; i < 100; i++) {
-            GraphGenerator generator = new GraphGenerator(1000, 0.5f);
-            Graph g = new Graph(fileName);
-            int[][] cost = new int[g.size()][g.size()];
-            long time = System.currentTimeMillis();
-            g.floydWarshall(new int[g.size()][g.size()], cost);
-            time = System.currentTimeMillis() - time;
-            avgM += time;
-        }
-
-        for (int i = 0; i < 100; i++) {
-            GraphGenerator generator = new GraphGenerator(1000, 1);
-            Graph g = new Graph(fileName);
-            int[][] cost = new int[g.size()][g.size()];
-            long time = System.currentTimeMillis();
-            g.floydWarshall(new int[g.size()][g.size()], cost);
-            time = System.currentTimeMillis() - time;
-            avgH += time;
-        }
-
-        System.out.println((double)avgL / 1000 + " " + (double)avgM / 1000 + " " + (double)avgH / 1000);
-    }
-
-    @Test
-    public void FloydAvg10000()
-    {
-        String fileName = "GraphTests/graph.txt";
-
-        long avgL = 0;
-        long avgM = 0;
-        long avgH = 0;
-
-        for (int i = 0; i < 100; i++) {
-            GraphGenerator generator = new GraphGenerator(10000, 0);
-            Graph g = new Graph(fileName);
-            int[][] cost = new int[g.size()][g.size()];
-            long time = System.currentTimeMillis();
-            g.floydWarshall(new int[g.size()][g.size()], cost);
-            time = System.currentTimeMillis() - time;
-            avgL += time;
-        }
-
-        for (int i = 0; i < 100; i++) {
-            GraphGenerator generator = new GraphGenerator(10000, 0.5f);
-            Graph g = new Graph(fileName);
-            int[][] cost = new int[g.size()][g.size()];
-            long time = System.currentTimeMillis();
-            g.floydWarshall(new int[g.size()][g.size()], cost);
-            time = System.currentTimeMillis() - time;
-            avgM += time;
-        }
-
-        for (int i = 0; i < 100; i++) {
-            GraphGenerator generator = new GraphGenerator(10000, 1);
-            Graph g = new Graph(fileName);
-            int[][] cost = new int[g.size()][g.size()];
-            long time = System.currentTimeMillis();
-            g.floydWarshall(new int[g.size()][g.size()], cost);
-            time = System.currentTimeMillis() - time;
-            avgH += time;
-        }
-
-        System.out.println((double)avgL / 1000 + " " + (double)avgM / 1000 + " " + (double)avgH / 1000);
+        System.out.println((double)avgdL / 100 + " " + (double)avgdM / 100 + " " + (double)avgdH / 100);
+        System.out.println((double)avgbellmanL / 100 + " " + (double)avgbellmanM / 100 + " " + (double)avgbellmanH / 100);
+        System.out.println((double)avgfloydL / 100 + " " + (double)avgfloydM / 100 + " " + (double)avgfloydH / 100);
     }
 
 }
