@@ -4,7 +4,7 @@ import java.util.Arrays;
 public class CountingSort {
     
     //O(n+K)
-    public static void countSort(int[] arr)
+    public static void Sort(int[] arr)
     {
         int max = Arrays.stream(arr).max().getAsInt();
         int min = Arrays.stream(arr).min().getAsInt();
