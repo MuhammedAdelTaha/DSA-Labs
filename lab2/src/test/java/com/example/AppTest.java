@@ -135,6 +135,7 @@ public class AppTest
     public void dijkstraVsBellman100()
     {
         String fileName = "GraphTests/graph100.txt";
+        GraphGenerator generator = new GraphGenerator(100, 0, fileName);
         Graph g = new Graph(fileName);
         
         long DJstartTime = System.nanoTime();
@@ -156,6 +157,7 @@ public class AppTest
     public void dijkstraVsBellman100M()
     {
         String fileName = "GraphTests/graph100M.txt";
+        GraphGenerator generator = new GraphGenerator(100, 0.5f, fileName);
         Graph g = new Graph(fileName);
         
         long DJstartTime = System.nanoTime();
@@ -177,6 +179,7 @@ public class AppTest
     public void dijkstraVsBellman100H()
     {
         String fileName = "GraphTests/graph100H.txt";
+        GraphGenerator generator = new GraphGenerator(100, 1f, fileName);
         Graph g = new Graph(fileName);
         
         long DJstartTime = System.nanoTime();
@@ -198,6 +201,7 @@ public class AppTest
     public void dijkstraVsBellman1k()
     {
         String fileName = "GraphTests/graph1k.txt";
+        GraphGenerator generator = new GraphGenerator(1000, 0, fileName);
         Graph g = new Graph(fileName);
         
         long DJstartTime = System.nanoTime();
@@ -219,6 +223,7 @@ public class AppTest
     public void dijkstraVsBellman1kM()
     {
         String fileName = "GraphTests/graph1kM.txt";
+        GraphGenerator generator = new GraphGenerator(1000, 0.5f, fileName);
         Graph g = new Graph(fileName);
         
         long DJstartTime = System.nanoTime();
@@ -240,6 +245,7 @@ public class AppTest
     public void dijkstraVsBellman1kH()
     {
         String fileName = "GraphTests/graph1kH.txt";
+        GraphGenerator generator = new GraphGenerator(1000, 1f, fileName);
         Graph g = new Graph(fileName);
         
         long DJstartTime = System.nanoTime();
@@ -261,6 +267,7 @@ public class AppTest
     public void dijkstraVsBellman10k()
     {
         String fileName = "GraphTests/graph10k.txt";
+        GraphGenerator generator = new GraphGenerator(10000, 0, fileName);
         Graph g = new Graph(fileName);
         
         long DJstartTime = System.nanoTime();
@@ -282,6 +289,7 @@ public class AppTest
     public void dijkstraVsBellman10kM()
     {
         String fileName = "GraphTests/graph10kM.txt";
+        GraphGenerator generator = new GraphGenerator(10000, 0.5f, fileName);
         Graph g = new Graph(fileName);
         
         long DJstartTime = System.nanoTime();
@@ -303,6 +311,7 @@ public class AppTest
     public void dijkstraVsBellman10kH()
     {
         String fileName = "GraphTests/graph10kH.txt";
+        GraphGenerator generator = new GraphGenerator(10000, 1f, fileName);
         Graph g = new Graph(fileName);
         
         long DJstartTime = System.nanoTime();
