@@ -1,14 +1,14 @@
 package com.example.Graph;
 
 import java.io.File;
-import java.io.FileNotFoundException;
+import java.util.ArrayList;
 import java.util.PriorityQueue;
 import java.util.Scanner;
 
 public class Graph {
     int V;
     int S;
-    int[][] graph;
+    ArrayList<ArrayList<Edge>> adjList;
 
     public Graph(String filePath) {
         try {
@@ -18,25 +18,22 @@ public class Graph {
             V = sc.nextInt();
             int E = sc.nextInt();
 
-            graph = new int[V][V];
-
-            for (int i = 0; i < V; i++) {
-                for (int j = 0; j < V; j++) {
-                    graph[i][j] = (int) 1e8;
-                }
-            }
+            adjList = new ArrayList<>(V);
+            for (int i = 0; i < V; i++)
+                adjList.add(i, new ArrayList<Edge>());
 
             for (int i = 0; i < E; i++) {
                 int u = sc.nextInt();
                 int v = sc.nextInt();
                 int w = sc.nextInt();
-                graph[u][v] = w;
+                adjList.get(u).add(new Edge(v, w));
             }
 
             sc.close();
 
-        } catch (FileNotFoundException e) {
+        } catch (Exception e) {
             e.printStackTrace();
+            System.out.println(e);
         }
     }
 
@@ -44,56 +41,58 @@ public class Graph {
         return this.V;
     }
 
-    public void dijkstra(int S, int[] costs, String[] parents) {
+    public void dijkstra(int S, int[] costs, int[] parents) {
+
         PriorityQueue<Pair> pq = new PriorityQueue<Pair>();
         boolean[] visited = new boolean[costs.length];
 
         for (int i = 0; i < this.V; i++) {
             costs[i] = (int) 1e8;
-            parents[i] = "";
+            parents[i] = Integer.MAX_VALUE;
         }
 
         costs[S] = 0;
         pq.add(new Pair(0, S));
 
         while (pq.size() != 0) {
-            int dis = pq.peek().distance;
-            int node = pq.peek().node;
-            pq.remove();
             
-            int[] edges = graph[node];
-            for (int i = 0; i < edges.length; i++) {
-                if (edges[i] == 1e8)
-                    continue;
-                    
-                if (dis + edges[i] < costs[i] && !visited[i]) {
-                    costs[i] = dis + edges[i];
-                    parents[i] = parents[node] + " " + node;
-                    pq.add(new Pair(costs[i], i));
+            int node = pq.peek().node;
+            int dis = pq.peek().distance;
+            pq.remove();
+
+            for (int i = 0; i < adjList.get(node).size(); i++) {
+                
+                Edge child = adjList.get(node).get(i);
+                int newWt = dis + child.w;
+                if (newWt < costs[child.v] && !visited[child.v]) {
+                    costs[child.v] = newWt;
+                    parents[child.v] = node;
+                    pq.add(new Pair(costs[child.v],child.v));
                 }
             }
-            
+
             visited[node] = true;
         }
     }
 
-    public boolean Bellman_ford(int S, int[] costs, String[] parents) {
+    public boolean Bellman_ford(int S, int[] costs, int[] parents) {
+        
         for (int i = 0; i < this.V; i++) {
             costs[i] = (int) 1e8;
-            parents[i] = "";
+            parents[i] = Integer.MAX_VALUE;
         }
         costs[S] = 0;
 
         for (int k = 0; k < V - 1; k++) {
             boolean flag = false;
 
-            for (int u = 0; u < V; u++) {
-                for (int v = 0; v < V; v++) {
-                    int wt = graph[u][v];
+            for (int u = 0; u < V; u++){
+                for (int v = 0; v < adjList.get(u).size(); v++) {
+                    int wt = adjList.get(u).get(v).w;
 
-                    if (wt != 1e8 && costs[u] != 1e8 && costs[u] + wt < costs[v]) {
-                        costs[v] = costs[u] + wt;
-                        parents[v] = String.valueOf(u);
+                    if (costs[u] != 1e8 && costs[u] + wt < costs[adjList.get(u).get(v).v]) {
+                        costs[adjList.get(u).get(v).v] = costs[u] + wt;
+                        parents[adjList.get(u).get(v).v] = u;
                         flag = true;
                     }
                 }
@@ -102,12 +101,12 @@ public class Graph {
             if (flag == false)
                 break;
         }
-
+    
         boolean flag = true;
         for (int u = 0; u < V; u++) {
-            for (int v = 0; v < V; v++) {
-                int wt = graph[u][v];
-                if (wt != 1e8 && costs[u] != 1e8 && costs[u] + wt < costs[v]) {
+            for (int v = 0; v < adjList.get(u).size(); v++) {
+                int wt = adjList.get(u).get(v).w;
+                if (costs[u] != 1e8 && costs[u] + wt < costs[adjList.get(u).get(v).v]) {
                     flag = false;
                 }
             }
@@ -116,6 +115,21 @@ public class Graph {
     }
 
     public boolean floydWarshall(int[][] predecessors, int[][] costs) {
+        
+        int graph[][] = new int[V][V];
+
+        for (int i = 0; i < V; i++) {
+            for (int j = 0; j < V; j++) {
+                graph[i][j] = (int) 1e8;
+            }
+        }
+
+        for(int i=0;i<adjList.size();i++){
+            for(int j=0;j<adjList.get(i).size();j++){
+                graph[i][adjList.get(i).get(j).v] = adjList.get(i).get(j).w;
+            }
+        }
+
         for (int u = 0; u < V; u++) {
             for (int v = 0; v < V; v++) {
                 costs[u][v] = graph[u][v];
@@ -151,24 +165,21 @@ public class Graph {
 
     public String floydPath(int[][] predecessors, int u, int v) {
         int node = v;
-        String reversedPath = "";
+        String path = "";
         while (node != u) {
-            reversedPath = " -> " + String.valueOf(node) + reversedPath;
+            path = " -> " + String.valueOf(node) + path;
             node = predecessors[u][node];
         }
-        return String.valueOf(node) + reversedPath;
+        return String.valueOf(node) + path;
     }
 
-    public void printGraph() {
-        for (int u = 0; u < V; u++) {
-            System.out.print(u + " -> ");
-            for (int v = 0; v < V; v++) {
-                if (graph[u][v] == 1e8)
-                    continue;
-
-                System.out.print(v + "(" + graph[u][v] + ") ");
-            }
-            System.out.println();
+    public String path(int[] predecessors, int u, int v) {
+        int node = v;
+        String path = "";
+        while (node != u) {
+            path = " -> " + String.valueOf(node) + path;
+            node = predecessors[node];
         }
+        return String.valueOf(node) + path;
     }
 }

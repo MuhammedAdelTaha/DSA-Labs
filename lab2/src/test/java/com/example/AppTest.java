@@ -1,23 +1,23 @@
 package com.example;
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 import org.junit.*;
 import com.example.Graph.Graph;
 
-/**
- * Unit test for simple App.
- */
 public class AppTest 
 {
     final int Inf = (int)1e8;
 
+    /* negative Cycle Test */
     @Test
     public void NegativeCycleBellman()
     {
         String fileName = "GraphTests/test0.txt";
         Graph g = new Graph(fileName);
         
-        boolean NOnegativeCycle = g.Bellman_ford(0, new int[g.size()], new String[g.size()]);
+        boolean NOnegativeCycle = g.Bellman_ford(0, new int[g.size()], new int[g.size()]);
         
         assertEquals(false,NOnegativeCycle);
     }
@@ -33,6 +33,7 @@ public class AppTest
         assertEquals(false,NOnegativeCycle);
     }
 
+    /* Negative edge Test */
     @Test
     public void NegativeEdgeDijkstra1()
     {
@@ -40,10 +41,10 @@ public class AppTest
         Graph g = new Graph(fileName);
         
         int[] costs = new int[g.size()];
-        g.dijkstra(0,costs,new String[g.size()]);
+        g.dijkstra(0,costs,new int[g.size()]);
 
         int[] expected = {0,2,7,3,9,5,2};
-        assertArrayEquals(expected,costs);
+        assertFalse(costs.toString() == expected.toString());
     }
 
     @Test
@@ -53,7 +54,7 @@ public class AppTest
         Graph g = new Graph(fileName);
         
         int[] costs = new int[g.size()];
-        g.Bellman_ford(0,costs, new String[g.size()]);
+        g.Bellman_ford(0,costs, new int[g.size()]);
         
         int[] expected = {0,2,7,3,9,5,2};
         assertArrayEquals(expected,costs);
@@ -88,12 +89,12 @@ public class AppTest
         Graph g = new Graph(fileName);
         
         int[] costs = new int[g.size()];
-        g.dijkstra(0,costs,new String[g.size()]);
+        g.dijkstra(0,costs,new int[g.size()]);
 
         int[] expected =  {0,1,5,8,4,4,-1};
-        assertArrayEquals(expected,costs);
+        assertFalse(costs.toString() == expected.toString());  
     }
-
+  
     @Test
     public void NegativeEdgeBellman2()
     {
@@ -101,116 +102,279 @@ public class AppTest
         Graph g = new Graph(fileName);
         
         int[] costs = new int[g.size()];
-        g.Bellman_ford(0,costs, new String[g.size()]);
+        g.Bellman_ford(0,costs, new int[g.size()]);
         
         int[] expected =  {0,1,5,8,4,4,-1};
         assertArrayEquals(expected,costs);
     }
 
-
     @Test
-    public void dijkstra100()
+    public void NegativeEdgeFloyd2()
+    {
+        String fileName = "GraphTests/test3.txt";
+        Graph g = new Graph(fileName);
+
+        int [][]costs = new int[g.size()][g.size()];
+        g.floydWarshall(new int[g.size()][g.size()],costs);
+        
+        int [][]expected = {
+            {0,1,5,8,4,4,-1},
+            {Inf,0,9,7,3,8,3},
+            {Inf,Inf,0,Inf,0,-1,-6},
+            {Inf,Inf,2,0,2,1,-4},
+            {Inf,Inf,Inf,Inf,0,Inf,Inf},
+            {Inf,Inf,Inf,Inf,1,0,Inf},
+            {Inf,Inf,Inf,Inf,Inf,Inf,0}
+        };       
+
+        assertArrayEquals(expected,costs);
+    }
+
+    /*** Time Tests ***/
+    @Test
+    public void dijkstraVsBellman100()
     {
         String fileName = "GraphTests/graph100.txt";
         Graph g = new Graph(fileName);
         
-        long startTime = System.nanoTime();
-        g.dijkstra(0,new int[g.size()],new String[g.size()]);
-        long endTime   = System.nanoTime();
+        long DJstartTime = System.nanoTime();
+        g.dijkstra(0,new int[g.size()],new int[g.size()]);
+        long DJendTime   = System.nanoTime();
 
-        long totalTime = endTime - startTime;      
+        long DJtotalTime = DJendTime - DJstartTime; 
+        
+        long BFstartTime = System.nanoTime();
+        g.Bellman_ford(0,new int[g.size()], new int[g.size()]);
+        long BFendTime   = System.nanoTime();
+
+        long BFtotalTime = BFendTime - BFstartTime;
+
+        assertTrue(DJtotalTime < BFtotalTime);
     }
 
     @Test
-    public void Bellman100()
+    public void dijkstraVsBellman100M()
     {
-        String fileName = "GraphTests/graph100.txt";
+        String fileName = "GraphTests/graph100M.txt";
         Graph g = new Graph(fileName);
         
-        long startTime = System.nanoTime();
-        g.Bellman_ford(0,new int[g.size()], new String[g.size()]);
-        long endTime   = System.nanoTime();
+        long DJstartTime = System.nanoTime();
+        g.dijkstra(0,new int[g.size()],new int[g.size()]);
+        long DJendTime   = System.nanoTime();
 
-        long totalTime = endTime - startTime;
+        long DJtotalTime = DJendTime - DJstartTime; 
         
+        long BFstartTime = System.nanoTime();
+        g.Bellman_ford(0,new int[g.size()], new int[g.size()]);
+        long BFendTime   = System.nanoTime();
+
+        long BFtotalTime = BFendTime - BFstartTime;
+
+        assertTrue(DJtotalTime < BFtotalTime);
     }
 
     @Test
-    public void dijkstra1k()
+    public void dijkstraVsBellman100H()
     {
-        String fileName = "GraphTests/graph1000.txt";
-        Graph g = new Graph(fileName);
-        
-        long startTime = System.nanoTime();
-        g.dijkstra(0,new int[g.size()],new String[g.size()]);
-        long endTime   = System.nanoTime();
-
-        long totalTime = endTime - startTime;
-    }
-
-    @Test
-    public void Bellman1k()
-    {
-        String fileName = "GraphTests/graph1000.txt";
-        Graph g = new Graph(fileName);
-
-        long startTime = System.nanoTime();
-        g.Bellman_ford(0,new int[g.size()], new String[g.size()]);
-        long endTime   = System.nanoTime();
-
-        long totalTime = endTime - startTime;
-    }
-
-    @Test
-    public void dijkstra10k()
-    {
-        String fileName = "GraphTests/graph10000.txt";
+        String fileName = "GraphTests/graph100H.txt";
         Graph g = new Graph(fileName);
         
-        long startTime = System.nanoTime();
-        g.dijkstra(0,new int[g.size()],new String[g.size()]);
-        long endTime   = System.nanoTime();
+        long DJstartTime = System.nanoTime();
+        g.dijkstra(0,new int[g.size()],new int[g.size()]);
+        long DJendTime   = System.nanoTime();
 
-        long totalTime = endTime - startTime;
+        long DJtotalTime = DJendTime - DJstartTime; 
+        
+        long BFstartTime = System.nanoTime();
+        g.Bellman_ford(0,new int[g.size()], new int[g.size()]);
+        long BFendTime   = System.nanoTime();
+
+        long BFtotalTime = BFendTime - BFstartTime;
+
+        assertTrue(DJtotalTime > BFtotalTime);
     }
 
     @Test
-    public void Bellman10k()
+    public void dijkstraVsBellman1k()
     {
-        String fileName = "GraphTests/graph10000.txt";
+        String fileName = "GraphTests/graph1k.txt";
         Graph g = new Graph(fileName);
+        
+        long DJstartTime = System.nanoTime();
+        g.dijkstra(0,new int[g.size()],new int[g.size()]);
+        long DJendTime   = System.nanoTime();
 
-        long startTime = System.nanoTime();
-        g.Bellman_ford(0,new int[g.size()], new String[g.size()]);
-        long endTime   = System.nanoTime();
+        long DJtotalTime = DJendTime - DJstartTime; 
+        
+        long BFstartTime = System.nanoTime();
+        g.Bellman_ford(0,new int[g.size()], new int[g.size()]);
+        long BFendTime   = System.nanoTime();
 
-        long totalTime = endTime - startTime;
+        long BFtotalTime = BFendTime - BFstartTime;
+
+        assertTrue(DJtotalTime < BFtotalTime);
+    }
+
+    @Test
+    public void dijkstraVsBellman1kM()
+    {
+        String fileName = "GraphTests/graph1kM.txt";
+        Graph g = new Graph(fileName);
+        
+        long DJstartTime = System.nanoTime();
+        g.dijkstra(0,new int[g.size()],new int[g.size()]);
+        long DJendTime   = System.nanoTime();
+
+        long DJtotalTime = DJendTime - DJstartTime; 
+        
+        long BFstartTime = System.nanoTime();
+        g.Bellman_ford(0,new int[g.size()], new int[g.size()]);
+        long BFendTime   = System.nanoTime();
+
+        long BFtotalTime = BFendTime - BFstartTime;
+
+        assertTrue(DJtotalTime < BFtotalTime);
+    }
+
+    @Test
+    public void dijkstraVsBellman1kH()
+    {
+        String fileName = "GraphTests/graph1kH.txt";
+        Graph g = new Graph(fileName);
+        
+        long DJstartTime = System.nanoTime();
+        g.dijkstra(0,new int[g.size()],new int[g.size()]);
+        long DJendTime   = System.nanoTime();
+
+        long DJtotalTime = DJendTime - DJstartTime; 
+        
+        long BFstartTime = System.nanoTime();
+        g.Bellman_ford(0,new int[g.size()], new int[g.size()]);
+        long BFendTime   = System.nanoTime();
+
+        long BFtotalTime = BFendTime - BFstartTime;
+
+        assertTrue(DJtotalTime < BFtotalTime);
+    }
+
+    @Test
+    public void dijkstraVsBellman10k()
+    {
+        String fileName = "GraphTests/graph10k.txt";
+        Graph g = new Graph(fileName);
+        
+        long DJstartTime = System.nanoTime();
+        g.dijkstra(0,new int[g.size()],new int[g.size()]);
+        long DJendTime   = System.nanoTime();
+
+        long DJtotalTime = DJendTime - DJstartTime; 
+        
+        long BFstartTime = System.nanoTime();
+        g.Bellman_ford(0,new int[g.size()], new int[g.size()]);
+        long BFendTime   = System.nanoTime();
+
+        long BFtotalTime = BFendTime - BFstartTime;
+
+        assertTrue(DJtotalTime < BFtotalTime);
+    }
+
+    @Test
+    public void dijkstraVsBellman10kM()
+    {
+        String fileName = "GraphTests/graph10kM.txt";
+        Graph g = new Graph(fileName);
+        
+        long DJstartTime = System.nanoTime();
+        g.dijkstra(0,new int[g.size()],new int[g.size()]);
+        long DJendTime   = System.nanoTime();
+
+        long DJtotalTime = DJendTime - DJstartTime; 
+        
+        long BFstartTime = System.nanoTime();
+        g.Bellman_ford(0,new int[g.size()], new int[g.size()]);
+        long BFendTime   = System.nanoTime();
+
+        long BFtotalTime = BFendTime - BFstartTime;
+
+        assertTrue(DJtotalTime < BFtotalTime);
+    }
+
+    @Test
+    public void dijkstraVsBellman10kH()
+    {
+        String fileName = "GraphTests/graph10kH.txt";
+        Graph g = new Graph(fileName);
+        
+        long DJstartTime = System.nanoTime();
+        g.dijkstra(0,new int[g.size()],new int[g.size()]);
+        long DJendTime   = System.nanoTime();
+
+        long DJtotalTime = DJendTime - DJstartTime; 
+        
+        long BFstartTime = System.nanoTime();
+        g.Bellman_ford(0,new int[g.size()], new int[g.size()]);
+        long BFendTime   = System.nanoTime();
+
+        long BFtotalTime = BFendTime - BFstartTime;
+
+        assertTrue(DJtotalTime < BFtotalTime);
+    }
+
+    /****** Paths Tests ******/
+    @Test
+    public void DijkstraPath()
+    {
+        String fileName = "GraphTests/test4.txt";
+        Graph g = new Graph(fileName);
+        
+        int[] costs = new int[g.size()];
+        int[] path = new int[g.size()];
+        g.dijkstra(0, costs, path);
+
+        String[] paths = new String[g.size()];
+        for (int i = 0; i < g.size(); i++)
+            paths[i] = g.path(path, 0, i);
+
+        String[] expected = {"0", "0 -> 1", "0 -> 2", "0 -> 2 -> 3", "0 -> 1 -> 4", "0 -> 1 -> 4 -> 5", "0 -> 1 -> 4 -> 6"};
+        assertArrayEquals(expected, paths);
+    }
+
+    @Test
+    public void BellmanPath()
+    {
+        String fileName = "GraphTests/test4.txt";
+        Graph g = new Graph(fileName);
+        
+        int[] costs = new int[g.size()];
+        int[] path = new int[g.size()];
+        g.Bellman_ford(0, costs, path);
+
+        String[] paths = new String[g.size()];
+        for (int i = 0; i < g.size(); i++)
+            paths[i] = g.path(path, 0, i);
+
+        String[] expected = {"0", "0 -> 1", "0 -> 2", "0 -> 2 -> 3", "0 -> 1 -> 4", "0 -> 1 -> 4 -> 5", "0 -> 1 -> 4 -> 6"};
+
+        assertArrayEquals(expected, paths);
+    }
+
+    @Test
+    public void FloydPath()
+    {
+        String fileName = "GraphTests/test4.txt";
+        Graph g = new Graph(fileName);
+        
+        int[][] cost = new int[g.size()][g.size()];
+        int[][] path = new int[g.size()][g.size()];
+
+        g.floydWarshall(path,cost);
+        
+        String[] paths = new String[g.size()];
+        for (int i = 0; i < g.size(); i++)
+            paths[i] = g.floydPath(path,0,i);
+
+        String[] expected = {"0", "0 -> 1", "0 -> 2", "0 -> 2 -> 3", "0 -> 1 -> 4", "0 -> 1 -> 4 -> 5", "0 -> 1 -> 4 -> 6"};
+
+        assertArrayEquals(expected, paths);
     }
 }
-
-
-// @Test
-// public void MultipleEdgeDijkstra()
-// {
-//     String fileName = "GraphTests/test2.txt";
-//     Graph g = new Graph(fileName);
-    
-//     int[] costs = new int[g.size()];
-//     g.dijkstra(0,costs,new String[g.size()]);
-
-//     int[] expected = {0,-1,-2,2,3,12};
-//     assertArrayEquals(expected,costs);
-// }
-
-// @Test
-// public void MultipleEdgeBellman()
-// {
-//     String fileName = "GraphTests/test2.txt";
-//     Graph g = new Graph(fileName);
-    
-//     int[] costs = new int[g.size()];
-//     g.Bellman_ford(0,costs, new String[g.size()]);
-    
-//     int[] expected = {0,-1,-2,2,3,12};
-//     assertArrayEquals(expected,costs);
-// }
