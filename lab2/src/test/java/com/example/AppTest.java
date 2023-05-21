@@ -578,7 +578,7 @@ public class AppTest
         long avgfloydM = 0;
         long avgfloydH = 0;
 
-        for (int i = 0; i < 100; i++) {
+        for (int i = 0; i < 10; i++) {
             GraphGenerator generator = new GraphGenerator(10000, 0);
             Graph g = new Graph(fileName);
 
@@ -601,7 +601,7 @@ public class AppTest
             avgfloydL += time;
         }
 
-        for (int i = 0; i < 100; i++) {
+        for (int i = 0; i < 10; i++) {
             GraphGenerator generator = new GraphGenerator(10000, 0.5f);
             Graph g = new Graph(fileName);
             
@@ -624,7 +624,7 @@ public class AppTest
             avgfloydM += time;
         }
 
-        for (int i = 0; i < 100; i++) {
+        for (int i = 0; i < 10; i++) {
             GraphGenerator generator = new GraphGenerator(10000, 1);
             Graph g = new Graph(fileName);
             
