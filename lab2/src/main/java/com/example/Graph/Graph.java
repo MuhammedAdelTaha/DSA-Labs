@@ -60,11 +60,13 @@ public class Graph {
             int dis = pq.peek().distance;
             pq.remove();
 
+            if(visited[node])continue;
+            
             for (int i = 0; i < adjList.get(node).size(); i++) {
                 
                 Edge child = adjList.get(node).get(i);
                 int newWt = dis + child.w;
-                if (newWt < costs[child.v] && !visited[child.v]) {
+                if (newWt < costs[child.v]) {
                     costs[child.v] = newWt;
                     parents[child.v] = node;
                     pq.add(new Pair(costs[child.v],child.v));
@@ -76,42 +78,56 @@ public class Graph {
     }
 
     public boolean Bellman_ford(int S, int[] costs, int[] parents) {
-        
+        // Initialize costs and parents arrays
         for (int i = 0; i < this.V; i++) {
-            costs[i] = (int) 1e8;
+            costs[i] = Integer.MAX_VALUE;
             parents[i] = Integer.MAX_VALUE;
         }
         costs[S] = 0;
-
+    
         for (int k = 0; k < V - 1; k++) {
             boolean flag = false;
-
-            for (int u = 0; u < V; u++){
-                for (int v = 0; v < adjList.get(u).size(); v++) {
-                    int wt = adjList.get(u).get(v).w;
-
-                    if (costs[u] != 1e8 && costs[u] + wt < costs[adjList.get(u).get(v).v]) {
-                        costs[adjList.get(u).get(v).v] = costs[u] + wt;
-                        parents[adjList.get(u).get(v).v] = u;
+    
+            for (int u = 0; u < V; u++) {
+                for (Edge edge : adjList.get(u)) {
+                    int v = edge.v;
+                    int wt = edge.w;
+    
+                    if (costs[u] != Integer.MAX_VALUE && costs[u] + wt < costs[v]) {
+                        costs[v] = costs[u] + wt;
+                        parents[v] = u;
                         flag = true;
                     }
                 }
             }
-
-            if (flag == false)
+    
+            if (!flag)
                 break;
         }
     
-        boolean flag = true;
+        // Check for negative cycles
+        boolean hasNegativeCycle = false;
         for (int u = 0; u < V; u++) {
-            for (int v = 0; v < adjList.get(u).size(); v++) {
-                int wt = adjList.get(u).get(v).w;
-                if (costs[u] != 1e8 && costs[u] + wt < costs[adjList.get(u).get(v).v]) {
-                    flag = false;
+            for (Edge edge : adjList.get(u)) {
+                int v = edge.v;
+                int wt = edge.w;
+    
+                if (costs[u] != Integer.MAX_VALUE && costs[u] + wt < costs[v]) {
+                    // Found a negative cycle
+                    hasNegativeCycle = true;
+    
+                    int temp = v;
+                    for (int i = 0; i < V; i++) {
+                        temp = parents[temp];
+                        if (temp == v) {
+                            return false; // Negative cycle reaches the destination vertex
+                        }
+                    }
                 }
             }
         }
-        return flag;
+    
+        return !hasNegativeCycle;
     }
 
     public boolean floydWarshall(int[][] predecessors, int[][] costs) {

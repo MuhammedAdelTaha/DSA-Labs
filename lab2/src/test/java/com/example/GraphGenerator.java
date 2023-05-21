@@ -1,6 +1,7 @@
 package com.example;
 
 import java.io.BufferedWriter;
+import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.*;
@@ -28,6 +29,29 @@ public class GraphGenerator {
             generateRandomGraph((int)numEdges, minWeight, maxWeight);
             write(filename, (int)numEdges);
         } while (!connected());
+    }
+
+    public GraphGenerator(int numVertices, float density,String filename) {
+        this.numVertices = numVertices;
+        this.density = density;
+        adjacencyMatrix = new int[numVertices][numVertices];
+
+        int minWeight = 1;
+        int maxWeight = 100;
+
+        File f = new File(filename);
+
+        if(!f.exists()){
+            if (density != 0)
+                density -= 0.001f;
+
+            do {
+                density += 0.001f;
+                long numEdges = (long)(numVertices * (numVertices - 1) * density);
+                generateRandomGraph((int)numEdges, minWeight, maxWeight);
+                write(filename, (int)numEdges);
+            } while (!connected());
+        }
     }
 
     public void generateRandomGraph(int numEdges, int minWeight, int maxWeight) {
@@ -86,7 +110,7 @@ public class GraphGenerator {
 
     public static void main(String[] args) {
 
-        int numVertices = 10000;
+        int numVertices = 100;
         float density = 0.001f - 0.001f;
         int minWeight = 1;
         int maxWeight = 100;
