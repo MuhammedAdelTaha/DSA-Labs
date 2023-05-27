@@ -1,6 +1,7 @@
-import Hashing.Hash;
-import Hashing.NSquareSpaceHash;
-import Hashing.StaticNSpace;
+package com.example;
+
+import com.example.Hashing.Hash;
+import com.example.Hashing.StaticNSpace;
 
 public class Main {
     public static void main(String[] args) {

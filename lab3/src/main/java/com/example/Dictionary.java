@@ -1,5 +1,5 @@
-import Hashing.Hash;
-import Hashing.NSquareSpaceHash;
+package com.example;
+
 
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -7,7 +7,9 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Objects;
 
-import Hashing.StaticNSpace;
+import com.example.Hashing.Hash;
+import com.example.Hashing.NSquareSpaceHash;
+import com.example.Hashing.StaticNSpace;
 
 public class Dictionary {
     public static final String RESET = "\033[0m";
