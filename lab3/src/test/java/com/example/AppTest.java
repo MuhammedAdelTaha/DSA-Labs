@@ -11,7 +11,10 @@ import java.util.HashSet;
 import java.util.Random;
 
 import org.example.Trees.AVL_Tree;
+import org.example.Trees.RedBlackTree;
 import org.junit.*;
+
+import com.example.Hashing.Hash;
 import com.example.Hashing.NSquareSpaceHash;
 import com.example.Hashing.StaticNSpace;
 
@@ -313,6 +316,336 @@ public class AppTest
         long RBtotalTime = RBendTime - RBstartTime;
         
         assertTrue(N2totalTime < RBtotalTime);
+    }
+
+    @Test
+    public void HashVSTrees1e2() {
+        String p = path + "test2.txt";
+        String[] words = readFile(p);
+
+        AVL_Tree<String> avl = new AVL_Tree<>();
+        RedBlackTree<String> rb = new RedBlackTree<>();
+        StaticNSpace nSpace = new StaticNSpace(words.length);
+        NSquareSpaceHash n2Space = new NSquareSpaceHash(words.length);
+
+        long avlTime = 0, rbTime = 0, nSpaceTime = 0, n2SpaceTime = 0;
+
+        for (String s : words)
+            avl.insert(s);
+        
+        for (String s : words)
+            rb.insert(s);
+
+        nSpace.batchInsert(words);
+        n2Space.batchInsert(words);
+        
+        for (String s : words) {
+            long t = System.nanoTime();
+            avl.search(s);
+            t = System.nanoTime() - t;
+            avlTime += t;
+        }
+
+        for (String s : words) {
+            long t = System.nanoTime();
+            rb.search(s);
+            t = System.nanoTime() - t;
+            rbTime += t;
+        }
+
+        for (String s : words) {
+            long t = System.nanoTime();
+            nSpace.search(s);
+            t = System.nanoTime() - t;
+            nSpaceTime += t;
+        }
+
+        for (String s : words) {
+            long t = System.nanoTime();
+            n2Space.search(s);
+            t = System.nanoTime() - t;
+            n2SpaceTime += t;
+        }
+
+        System.out.println("avl = " + (float)avlTime / words.length);
+        System.out.println("rb = " + (float)rbTime / words.length);
+        System.out.println("n-space = " + (float)nSpaceTime / words.length);
+        System.out.println("n2-space = " + (float)n2SpaceTime / words.length);
+    }
+
+    @Test
+    public void HashVSTrees1e3() {
+        String p = path + "test3.txt";
+        String[] words = readFile(p);
+
+        AVL_Tree<String> avl = new AVL_Tree<>();
+        RedBlackTree<String> rb = new RedBlackTree<>();
+        StaticNSpace nSpace = new StaticNSpace(words.length);
+        NSquareSpaceHash n2Space = new NSquareSpaceHash(words.length);
+
+        long avlTime = 0, rbTime = 0, nSpaceTime = 0, n2SpaceTime = 0;
+
+        for (String s : words)
+            avl.insert(s);
+        
+        for (String s : words)
+            rb.insert(s);
+
+        nSpace.batchInsert(words);
+        n2Space.batchInsert(words);
+        
+        for (String s : words) {
+            long t = System.nanoTime();
+            avl.search(s);
+            t = System.nanoTime() - t;
+            avlTime += t;
+        }
+
+        for (String s : words) {
+            long t = System.nanoTime();
+            rb.search(s);
+            t = System.nanoTime() - t;
+            rbTime += t;
+        }
+
+        for (String s : words) {
+            long t = System.nanoTime();
+            nSpace.search(s);
+            t = System.nanoTime() - t;
+            nSpaceTime += t;
+        }
+
+        for (String s : words) {
+            long t = System.nanoTime();
+            n2Space.search(s);
+            t = System.nanoTime() - t;
+            n2SpaceTime += t;
+        }
+
+        System.out.println("avl = " + (float)avlTime / words.length);
+        System.out.println("rb = " + (float)rbTime / words.length);
+        System.out.println("n-space = " + (float)nSpaceTime / words.length);
+        System.out.println("n2-space = " + (float)n2SpaceTime / words.length);
+    }
+
+    @Test
+    public void HashVSTrees1e4() {
+        String p = path + "test4.txt";
+        String[] words = readFile(p);
+
+        AVL_Tree<String> avl = new AVL_Tree<>();
+        RedBlackTree<String> rb = new RedBlackTree<>();
+        StaticNSpace nSpace = new StaticNSpace(words.length);
+        NSquareSpaceHash n2Space = new NSquareSpaceHash(words.length);
+
+        long avlTime = 0, rbTime = 0, nSpaceTime = 0, n2SpaceTime = 0;
+
+        for (String s : words)
+            avl.insert(s);
+        
+        for (String s : words)
+            rb.insert(s);
+
+        nSpace.batchInsert(words);
+        n2Space.batchInsert(words);
+        
+        for (String s : words) {
+            long t = System.nanoTime();
+            avl.search(s);
+            t = System.nanoTime() - t;
+            avlTime += t;
+        }
+
+        for (String s : words) {
+            long t = System.nanoTime();
+            rb.search(s);
+            t = System.nanoTime() - t;
+            rbTime += t;
+        }
+
+        for (String s : words) {
+            long t = System.nanoTime();
+            nSpace.search(s);
+            t = System.nanoTime() - t;
+            nSpaceTime += t;
+        }
+
+        for (String s : words) {
+            long t = System.nanoTime();
+            n2Space.search(s);
+            t = System.nanoTime() - t;
+            n2SpaceTime += t;
+        }
+
+        System.out.println("avl = " + (float)avlTime / words.length);
+        System.out.println("rb = " + (float)rbTime / words.length);
+        System.out.println("n-space = " + (float)nSpaceTime / words.length);
+        System.out.println("n2-space = " + (float)n2SpaceTime / words.length);
+    }
+
+    @Test
+    public void HashVSTrees1e5() {
+        String p = path + "test5.txt";
+        String[] words = readFile(p);
+
+        AVL_Tree<String> avl = new AVL_Tree<>();
+        RedBlackTree<String> rb = new RedBlackTree<>();
+        StaticNSpace nSpace = new StaticNSpace(words.length);
+        NSquareSpaceHash n2Space = new NSquareSpaceHash(words.length);
+
+        long avlTime = 0, rbTime = 0, nSpaceTime = 0, n2SpaceTime = 0;
+
+        for (String s : words)
+            avl.insert(s);
+        
+        for (String s : words)
+            rb.insert(s);
+
+        nSpace.batchInsert(words);
+        n2Space.batchInsert(words);
+        
+        for (String s : words) {
+            long t = System.nanoTime();
+            avl.search(s);
+            t = System.nanoTime() - t;
+            avlTime += t;
+        }
+
+        for (String s : words) {
+            long t = System.nanoTime();
+            rb.search(s);
+            t = System.nanoTime() - t;
+            rbTime += t;
+        }
+
+        for (String s : words) {
+            long t = System.nanoTime();
+            nSpace.search(s);
+            t = System.nanoTime() - t;
+            nSpaceTime += t;
+        }
+
+        for (String s : words) {
+            long t = System.nanoTime();
+            n2Space.search(s);
+            t = System.nanoTime() - t;
+            n2SpaceTime += t;
+        }
+
+        System.out.println("avl = " + (float)avlTime / words.length);
+        System.out.println("rb = " + (float)rbTime / words.length);
+        System.out.println("n-space = " + (float)nSpaceTime / words.length);
+        System.out.println("n2-space = " + (float)n2SpaceTime / words.length);
+    }
+
+    @Test
+    public void HashVSTrees1e6() {
+        String p = path + "test6.txt";
+        String[] words = readFile(p);
+
+        AVL_Tree<String> avl = new AVL_Tree<>();
+        RedBlackTree<String> rb = new RedBlackTree<>();
+        StaticNSpace nSpace = new StaticNSpace(words.length);
+        NSquareSpaceHash n2Space = new NSquareSpaceHash(words.length);
+
+        long avlTime = 0, rbTime = 0, nSpaceTime = 0, n2SpaceTime = 0;
+
+        for (String s : words)
+            avl.insert(s);
+        
+        for (String s : words)
+            rb.insert(s);
+
+        nSpace.batchInsert(words);
+        n2Space.batchInsert(words);
+        
+        for (String s : words) {
+            long t = System.nanoTime();
+            avl.search(s);
+            t = System.nanoTime() - t;
+            avlTime += t;
+        }
+
+        for (String s : words) {
+            long t = System.nanoTime();
+            rb.search(s);
+            t = System.nanoTime() - t;
+            rbTime += t;
+        }
+
+        for (String s : words) {
+            long t = System.nanoTime();
+            nSpace.search(s);
+            t = System.nanoTime() - t;
+            nSpaceTime += t;
+        }
+
+        for (String s : words) {
+            long t = System.nanoTime();
+            n2Space.search(s);
+            t = System.nanoTime() - t;
+            n2SpaceTime += t;
+        }
+
+        System.out.println("avl = " + (float)avlTime / words.length);
+        System.out.println("rb = " + (float)rbTime / words.length);
+        System.out.println("n-space = " + (float)nSpaceTime / words.length);
+        System.out.println("n2-space = " + (float)n2SpaceTime / words.length);
+    }
+
+    @Test
+    public void HashVSTrees1e7() {
+        String p = path + "test7.txt";
+        String[] words = readFile(p);
+
+        AVL_Tree<String> avl = new AVL_Tree<>();
+        RedBlackTree<String> rb = new RedBlackTree<>();
+        StaticNSpace nSpace = new StaticNSpace(words.length);
+        NSquareSpaceHash n2Space = new NSquareSpaceHash(words.length);
+
+        long avlTime = 0, rbTime = 0, nSpaceTime = 0, n2SpaceTime = 0;
+
+        for (String s : words)
+            avl.insert(s);
+        
+        for (String s : words)
+            rb.insert(s);
+
+        nSpace.batchInsert(words);
+        n2Space.batchInsert(words);
+        
+        for (String s : words) {
+            long t = System.nanoTime();
+            avl.search(s);
+            t = System.nanoTime() - t;
+            avlTime += t;
+        }
+
+        for (String s : words) {
+            long t = System.nanoTime();
+            rb.search(s);
+            t = System.nanoTime() - t;
+            rbTime += t;
+        }
+
+        for (String s : words) {
+            long t = System.nanoTime();
+            nSpace.search(s);
+            t = System.nanoTime() - t;
+            nSpaceTime += t;
+        }
+
+        for (String s : words) {
+            long t = System.nanoTime();
+            n2Space.search(s);
+            t = System.nanoTime() - t;
+            n2SpaceTime += t;
+        }
+
+        System.out.println("avl = " + (float)avlTime / words.length);
+        System.out.println("rb = " + (float)rbTime / words.length);
+        System.out.println("n-space = " + (float)nSpaceTime / words.length);
+        System.out.println("n2-space = " + (float)n2SpaceTime / words.length);
     }
 
     public static String[] readFile(String filePath) {

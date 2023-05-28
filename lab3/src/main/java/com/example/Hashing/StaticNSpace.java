@@ -2,6 +2,7 @@ package com.example.Hashing;
 
 import java.util.AbstractMap;
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.Arrays;
 import java.util.Random;
 
@@ -44,7 +45,7 @@ public class StaticNSpace implements Hash {
     public ArrayList<String> batchInsert(String[] values) {
         final int limit = (int)(2.5f * n);
         int sum;
-        ArrayList<Long>[] newTable;
+        LinkedList<Long>[] newTable;
         ArrayList<String> notInserted = new ArrayList<>();
 
         int loop = 0;
@@ -55,9 +56,9 @@ public class StaticNSpace implements Hash {
 
             mainHash = makeHash(n);
             
-            newTable = new ArrayList[n];
+            newTable = new LinkedList[n];
             for (int i = 0; i < newTable.length; i++)
-                newTable[i] = new ArrayList<>();
+                newTable[i] = new LinkedList<>();
 
             for (int i = 0; i < table.length; i++) {
                 for (int j = 0; j < table[i].length; j++) {
@@ -128,7 +129,7 @@ public class StaticNSpace implements Hash {
             j = hash(secondaryHashes[i], key, table[i].length);
         
         if (table[i][j] != BLANK) {
-            ArrayList<Long> newSubTable = new ArrayList<>();
+            LinkedList<Long> newSubTable = new LinkedList<>();
             for (var x : table[i])
                 if (x != BLANK)
                     newSubTable.add(x);
@@ -212,13 +213,13 @@ public class StaticNSpace implements Hash {
         return hx % (int)size;
     }
 
-    private byte[][] getInjectiveFunction(ArrayList<Long> list, int size) {
+    private byte[][] getInjectiveFunction(LinkedList<Long> list, int size) {
         for (var function : universalHashes) {
             if (function.length < Math.ceil(Math.log(size) / Math.log(2)))
                 continue;
 
             boolean collision = false;
-            ArrayList<Integer> indices = new ArrayList<>(size);
+            LinkedList<Integer> indices = new LinkedList<>();
             for (var element : list) {
                 int index = hash(function, element, size);
 
@@ -237,7 +238,7 @@ public class StaticNSpace implements Hash {
         return makeInjectiveHash(list, size);
     }
 
-    private byte[][] makeInjectiveHash(ArrayList<Long> list, int size) {
+    private byte[][] makeInjectiveHash(LinkedList<Long> list, int size) {
         int b = (int)Math.ceil(Math.log(size) / Math.log(2));
 
         if (size == 1)
@@ -256,7 +257,7 @@ public class StaticNSpace implements Hash {
                 }
             }
             
-            ArrayList<Integer> indices = new ArrayList<>();
+            LinkedList<Integer> indices = new LinkedList<>();
             for (var element : list) {
                 int index = hash(hash, element, size);
 
