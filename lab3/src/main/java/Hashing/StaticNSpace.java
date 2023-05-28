@@ -6,26 +6,28 @@ import java.util.Arrays;
 import java.util.Random;
 
 public class StaticNSpace implements Hash {
-    int n;
+    int n;                                                      
     int count = 0;
-    long[][] table;
-    byte[][] mainHash;
-    byte[][][] secondaryHashes;
-    private final ArrayList<byte[][]> universalHashes = new ArrayList<>();
-    private final int BLANK = Integer.MIN_VALUE;
-    private final int u = 32;
+    long[][] table;                                                         // hash table
+    byte[][] mainHash;                                                      // hash for the main table to get primary index
+    byte[][][] secondaryHashes;                                             // hashes for the secondary hash tables
+    private final ArrayList<byte[][]> universalHashes = new ArrayList<>();  // array list of hashes made during execution
+    private final int BLANK = Long.MIN_VALUE;
+    private final int u = 64;
 
     public StaticNSpace(int n) {
         this.n = n;
         table = new long[n][];
         Arrays.fill(table, new long[1]);
+
         for (int i = 0; i < n; i++)
             Arrays.fill(table[i], BLANK);
+
         secondaryHashes = new byte[n][][];
         mainHash = makeHash(n);
     }
 
-    public long preHash(String s){
+    public long preHash(String s) {
         long code = 0, p = 1;
         for (int i = s.length() - 1; i >= 0; i--){
             code += s.charAt(i) * p;
@@ -51,16 +53,26 @@ public class StaticNSpace implements Hash {
             loop++;
 
             mainHash = makeHash(n);
-
+            
             newTable = new ArrayList[n];
             for (int i = 0; i < newTable.length; i++)
                 newTable[i] = new ArrayList<>();
 
+            for (int i = 0; i < table.length; i++) {
+                for (int j = 0; j < table[i].length; j++) {
+                    if (table[i][j] != BLANK) {
+                        int index = hash(mainHash, table[i][j], n);
+                        newTable[index].add(table[i][j]);
+                    }
+                }
+            }
+
             for (String value : values) {
                 long key = preHash(value);
                 int index = hash(mainHash, key, n);
-                if (loop == 1 && newTable[index].contains(key)) {
-                    notInserted.add(value);
+                if (newTable[index].contains(key)) {
+                    if (loop == 1)
+                        notInserted.add(value);
                     continue;
                 }
                 newTable[index].add(key);
@@ -68,6 +80,7 @@ public class StaticNSpace implements Hash {
 
             for (int i = 0; i < n; i++)
                 sum += newTable[i].size() * newTable[i].size();
+
         } while (sum > limit);
 
         for (int i = 0; i < n; i++) {
@@ -85,6 +98,8 @@ public class StaticNSpace implements Hash {
             else if (newTable[i].size() == 1)
                 table[i][0] = newTable[i].get(0);
         }
+
+        count += values.length - notInserted.size();
 
         return notInserted;
     }
@@ -158,7 +173,7 @@ public class StaticNSpace implements Hash {
 
         if (table[i].length == 0)
             return new AbstractMap.SimpleEntry<>(false, null);
-        if (table[i].length == 1)
+        else if (table[i].length == 1)
             j = 0;
         else
             j = hash(secondaryHashes[i], key, table[i].length);
@@ -267,11 +282,9 @@ public class StaticNSpace implements Hash {
         byte[][] hash = new byte[b][u];
         Random r = new Random();
         
-        for (int i = 0; i < b; i++) {
-            for (int j = 0; j < u; j++) {
+        for (int i = 0; i < b; i++)
+            for (int j = 0; j < u; j++)
                 hash[i][j] = (byte)r.nextInt(2);
-            }
-        }
 
         return hash;
     }
