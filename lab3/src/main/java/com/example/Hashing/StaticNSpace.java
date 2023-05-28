@@ -1,4 +1,4 @@
-package Hashing;
+package com.example.Hashing;
 
 import java.util.AbstractMap;
 import java.util.ArrayList;
