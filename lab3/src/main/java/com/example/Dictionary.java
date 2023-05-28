@@ -58,7 +58,9 @@ public class Dictionary {
     public ArrayList<String> batchInsert(String path) {
         words.clear();
         parse(path);
-        return hash.batchInsert((String[])words.toArray());
+        String[] values = new String[words.size()];
+        values = words.toArray(values);
+        return hash.batchInsert(values);
     }
 
     public ArrayList<String> batchDelete(String path) {
@@ -84,6 +86,7 @@ public class Dictionary {
 
     private void parse(String filePath) {
         try (BufferedReader buffer = new BufferedReader(new FileReader(filePath))) {
+            buffer.readLine();
             String str;
             while ((str = buffer.readLine()) != null) {
                 this.words.add(str);

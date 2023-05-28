@@ -12,16 +12,12 @@ public class StaticNSpace implements Hash {
     byte[][] mainHash;                                                      // hash for the main table to get primary index
     byte[][][] secondaryHashes;                                             // hashes for the secondary hash tables
     private final ArrayList<byte[][]> universalHashes = new ArrayList<>();  // array list of hashes made during execution
-    private final int BLANK = Long.MIN_VALUE;
+    private final long BLANK = Long.MIN_VALUE;
     private final int u = 64;
 
     public StaticNSpace(int n) {
         this.n = n;
-        table = new long[n][];
-        Arrays.fill(table, new long[1]);
-
-        for (int i = 0; i < n; i++)
-            Arrays.fill(table[i], BLANK);
+        table = new long[n][0];
 
         secondaryHashes = new byte[n][][];
         mainHash = makeHash(n);
@@ -41,7 +37,7 @@ public class StaticNSpace implements Hash {
     }
 
     public ArrayList<String> batchInsert(String[] values) {
-        final int limit = 2 * n;
+        final int limit = (int)(2.5f * n);
         int sum;
         ArrayList<Long>[] newTable;
         ArrayList<String> notInserted = new ArrayList<>();
@@ -117,8 +113,10 @@ public class StaticNSpace implements Hash {
 
         if (table[i].length == 1)
             j = 0;
-        else if (table[i].length == 0)
+        else if (table[i].length == 0) {
             table[i] = new long[1];
+            table[i][0] = BLANK;
+        }
         else
             j = hash(secondaryHashes[i], key, table[i].length);
         
