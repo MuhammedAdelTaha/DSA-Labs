@@ -7,6 +7,7 @@ import java.util.Random;
 
 public class StaticNSpace implements Hash {
     int n;                                                      
+    int allocatedSize;                                                      // total allocated size of hashtable                                                                 
     int count = 0;
     long[][] table;                                                         // hash table
     byte[][] mainHash;                                                      // hash for the main table to get primary index
@@ -30,6 +31,10 @@ public class StaticNSpace implements Hash {
             p *= 128;
         }
         return code;
+    }
+
+    public int allocatedSize() {
+        return allocatedSize;
     }
 
     public int size() {
@@ -76,6 +81,8 @@ public class StaticNSpace implements Hash {
 
             for (int i = 0; i < n; i++)
                 sum += newTable[i].size() * newTable[i].size();
+
+            allocatedSize = sum;
 
         } while (sum > limit);
 

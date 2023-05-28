@@ -5,19 +5,21 @@ import java.util.ArrayList;
 import java.util.Random;
 
 public class NSquareSpaceHash implements Hash {
-    //The number of inserted keys
+    // The number of inserted keys
     private int n;
-    //The size of the hash table
+    // The size of the hash table
     private final int m;
-    //The hash table
+    // The hash table
     private final ArrayList<Long> hashTable = new ArrayList<>();
-    //Array list of hash functions used in insertions (storing them for search purpose)
+    // Array list of hash functions used in insertions (storing them for search
+    // purpose)
     private final ArrayList<byte[][]> hashFunctions = new ArrayList<>();
-    public NSquareSpaceHash(int size){
-        //MAX power of 2
+
+    public NSquareSpaceHash(int size) {
+        // MAX power of 2
         final int MAXVALUE = 100_000_000;
-        //Math.sqrt(MAXVALUE) = 10000
-        if(size >= 10000)
+        // Math.sqrt(MAXVALUE) = 10000
+        if (size >= 10000)
             m = MAXVALUE;
         else
             m = size * size;
@@ -26,8 +28,8 @@ public class NSquareSpaceHash implements Hash {
 
     /**
      * Set the initial values of the hash table to be null
-     * */
-    private void setHashTable(){
+     */
+    private void setHashTable() {
         hashTable.clear();
         for (int i = 0; i < m; i++) {
             hashTable.add(i, null);
@@ -39,7 +41,7 @@ public class NSquareSpaceHash implements Hash {
         for (var value : values) {
             if (search(value).getKey()) {
                 notInserted.add(value);
-                continue;                
+                continue;
             }
             insert(value);
         }
@@ -48,32 +50,43 @@ public class NSquareSpaceHash implements Hash {
 
     /**
      * Return the hash table size
-     * */
-    public int size(){
+     */
+    public int allocatedSize() {
+        return m;
+    }
+
+    /**
+     * Return the hash table size
+     */
+    public int size() {
         return n;
     }
+
     /**
      * takes a string and convert it to an integer
-     * */
-    public long preHash(String s){
+     */
+    public long preHash(String s) {
         long code = 0, p = 1;
-        for (int i = s.length() - 1; i >= 0; i--){
+        for (int i = s.length() - 1; i >= 0; i--) {
             code += s.charAt(i) * p;
             p *= 128;
         }
         return code;
     }
+
     /**
      * Log to the base 2
-     * */
-    private int lg(long num){
+     */
+    private int lg(long num) {
         return Long.SIZE - Long.numberOfLeadingZeros(num) - 1;
     }
+
     /**
      * Takes a randomly selected hash 2D 0/1 matrix h and the key to be inserted
-     * Return an integer represents the index of the input key in the hash table using this h matrix
-     * */
-    private int hash(byte[][] h, long key){
+     * Return an integer represents the index of the input key in the hash table
+     * using this h matrix
+     */
+    private int hash(byte[][] h, long key) {
         String binaryString = Long.toBinaryString(key);
         // number of bits in the given key
         int u = lg(key) + 1;
@@ -100,9 +113,10 @@ public class NSquareSpaceHash implements Hash {
     }
 
     /**
-     * Takes a key and gets its appropriate hash function and index that gets a hash index that does not cause collision
-     * */
-    private AbstractMap.SimpleEntry<byte[][], Integer> hashFunction(long key){
+     * Takes a key and gets its appropriate hash function and index that gets a hash
+     * index that does not cause collision
+     */
+    private AbstractMap.SimpleEntry<byte[][], Integer> hashFunction(long key) {
         int u = lg(key) + 1;
         int b = lg(m);
         byte[][] h = new byte[b][u];
@@ -120,9 +134,10 @@ public class NSquareSpaceHash implements Hash {
     }
 
     /**
-     * Takes a key to be inserted and update tha hash table and tha array list of used hash functions accordingly
-     * */
-    private void updateTables(long key){
+     * Takes a key to be inserted and update tha hash table and tha array list of
+     * used hash functions accordingly
+     */
+    private void updateTables(long key) {
         int hashIdx;
         for (byte[][] hashFunction : hashFunctions) {
             if (hashFunction[0].length != lg(key) + 1)
@@ -140,22 +155,22 @@ public class NSquareSpaceHash implements Hash {
 
     /**
      * takes a key and inserts it in the hash table
-     * */
-    public boolean insert(String value){
-        if(this.search(value).getKey())
+     */
+    public boolean insert(String value) {
+        if (this.search(value).getKey())
             return false;
 
         n++;
         long key = preHash(value);
-        
+
         updateTables(key);
         return true;
     }
 
     /**
      * takes a key and deletes it from the hash table
-     * */
-    public boolean delete(String key){
+     */
+    public boolean delete(String key) {
         AbstractMap.SimpleEntry<Boolean, Integer> searcher = search(key);
         boolean searchFlag = searcher.getKey();
         if (!searchFlag)
@@ -169,11 +184,12 @@ public class NSquareSpaceHash implements Hash {
 
     /**
      * Takes a key and return true if found and false if not
-     * */
-    public AbstractMap.SimpleEntry<Boolean, Integer> search(String value){
+     */
+    public AbstractMap.SimpleEntry<Boolean, Integer> search(String value) {
         long key = preHash(value);
-        for (byte[][] hashFunction : hashFunctions){
-            if(hashFunction[0].length != lg(key) + 1) continue;
+        for (byte[][] hashFunction : hashFunctions) {
+            if (hashFunction[0].length != lg(key) + 1)
+                continue;
             int hashIdx = hash(hashFunction, key);
             if (hashTable.get(hashIdx) != null && hashTable.get(hashIdx) == key) {
                 return new AbstractMap.SimpleEntry<>(true, hashIdx);
