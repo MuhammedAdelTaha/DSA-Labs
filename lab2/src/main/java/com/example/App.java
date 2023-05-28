@@ -37,7 +37,7 @@ class App{
                         System.out.println("\n");
 
                         int[] costs = new int[graph.size()];
-                        String[] parents = new String[graph.size()];
+                        int[] parents = new int[graph.size()];
                         if (algorithm == 1)
                             graph.dijkstra(src, costs, parents);
                         else
@@ -45,11 +45,14 @@ class App{
 
                         int subop = 0;
                         while (subop != 3) {
-                            subop = validateInput(scanner, "Enter query:\nFind length of path to node -> 1\nGet path to node -> 2", 1, 2);
+                            subop = validateInput(scanner, "Enter query:\nFind length of path to node -> 1\nGet path to node -> 2\nExit -> 3", 1, 3);
                             System.out.println("\n");
-
-                            int index = validateInput(scanner, "Enter the node index:", 0, graph.size() - 1);
-                            System.out.println("\n");
+                            
+                            int index = 0;
+                            if (subop != 3) {
+                                index = validateInput(scanner, "Enter the node index:", 0, graph.size() - 1);
+                                System.out.println("\n");
+                            }
                             switch (subop) {
                                 case 1: {
                                     System.out.println("Path from node " + src + " to node " + index + " = " + GREEN + costs[index] + RESET);
@@ -59,7 +62,7 @@ class App{
 
                                 case 2: {
                                     System.out.println("Path from node " + src + " to node " + index + " is:");
-                                    System.out.print(GREEN + parents[index] + " " + index + RESET);
+                                    System.out.print(GREEN + graph.path(parents, src, index) + RESET);
                                     System.out.println("\n");
                                     break;
                                 }
@@ -75,7 +78,7 @@ class App{
 
                         int subop = 0;
                         while (subop != 3) {
-                            subop = validateInput(scanner, "Enter query:\nFind length of path to node -> 1\nGet path to node -> 2", 1, 2);
+                            subop = validateInput(scanner, "Enter query:\nFind length of path to node -> 1\nGet path to node -> 2\nExit -> 3", 1, 3);
                             System.out.println("\n");
 
                             switch (subop) {
@@ -119,7 +122,7 @@ class App{
                             System.out.println("\n");
                             
                             int[] costs = new int[graph.size()];
-                            String[] parents = new String[graph.size()];
+                            int[] parents = new int[graph.size()];
 
                             if (graph.Bellman_ford(src, costs, parents))
                                 System.out.println(GREEN + "No negative cycles detected" + RESET);
