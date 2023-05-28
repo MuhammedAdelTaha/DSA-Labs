@@ -9,18 +9,18 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Random;
-
 import org.junit.*;
 import com.example.Hashing.NSquareSpaceHash;
 import com.example.Hashing.StaticNSpace;
+
 public class AppTest 
 {
-    String path = "C:\\Users\\MARWAN\\Desktop\\Computer Engineering Year 2\\2nd Semester\\DataStructures2\\Labs\\DSA-Labs\\lab3\\files\\";
+    String path = "files/";
 
     @Test
     public void checkTime(){
 
-        String filePath = path+"d1.txt";
+        String filePath = path+ "d1.txt";
         String[] words = readFile(filePath);
 
         long NstartTime = System.nanoTime();
@@ -101,6 +101,60 @@ public class AppTest
 
         assertTrue(check); 
     }
+
+    @Test
+    public void testSize(){
+        String p = path+"test1.txt";
+        String[] words = readFile(p);
+        String p1 = path+"test2.txt";
+        String[] words1 = readFile(p1);
+
+        StaticNSpace Nhash = new StaticNSpace(words.length + words1.length);
+        Nhash.batchInsert(words);
+        Nhash.batchInsert(words1);
+
+        assertTrue(Nhash.size() == words.length + words1.length);
+    }
+
+    @Test
+    public void testDelete(){
+        String p = path+"test1.txt";
+        String[] words = readFile(p);
+        String p1 = path+"test2.txt";
+        String[] words1 = readFile(p1);
+
+
+        NSquareSpaceHash Nsquared = new NSquareSpaceHash(words.length + words1.length);
+        Nsquared.batchInsert(words);
+        Nsquared.batchInsert(words1);
+
+        for(String x:words) Nsquared.delete(x);
+
+        boolean check = true;
+        //Check if all Strings in words are all deleted
+        for(String x:words)
+            if(Nsquared.search(x).getKey()) 
+                check = false;
+        
+        //Check if all Strings in words1 are all inserted
+        for(String x:words1)
+            if(!Nsquared.search(x).getKey()) 
+                check = false;
+        
+        assertTrue(check);
+    }
+
+    @Test
+    public void testDelete1(){
+        String p = path+"test6.txt";
+        String[] words = readFile(p);
+
+        NSquareSpaceHash Nsquared = new NSquareSpaceHash(words.length);
+        Nsquared.batchInsert(words);
+
+        assertTrue(true);
+    }
+
 
     public static String[] readFile(String filePath) {
         ArrayList<String> stringList = new ArrayList<>();
