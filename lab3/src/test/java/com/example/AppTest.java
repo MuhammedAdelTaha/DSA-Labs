@@ -1,7 +1,7 @@
 package com.example;
 
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
-
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
@@ -9,6 +9,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Random;
+
+import org.example.Trees.AVL_Tree;
 import org.junit.*;
 import com.example.Hashing.NSquareSpaceHash;
 import com.example.Hashing.StaticNSpace;
@@ -145,16 +147,173 @@ public class AppTest
     }
 
     @Test
-    public void testDelete1(){
+    public void SpaceComplexity(){
         String p = path+"test6.txt";
         String[] words = readFile(p);
 
         NSquareSpaceHash Nsquared = new NSquareSpaceHash(words.length);
         Nsquared.batchInsert(words);
 
-        assertTrue(true);
+        StaticNSpace Nhash = new StaticNSpace(words.length);
+        Nhash.batchInsert(words);
+
+        assertTrue(Nhash.allocatedSize() < Nsquared.allocatedSize());
     }
 
+    @Test
+    public void SameWord(){
+        String p = path+"sameword.txt";
+        String[] words = readFile(p);
+
+        NSquareSpaceHash Nsquared = new NSquareSpaceHash(words.length);
+        Nsquared.batchInsert(words);
+
+        StaticNSpace Nhash = new StaticNSpace(words.length);
+        Nhash.batchInsert(words);
+
+        assertTrue(Nhash.size() == 1 && Nsquared.size() == 1);
+    }
+
+    @Test
+    public void ToggleWord(){
+        String p = path+"ToggleWord.txt";
+        String[] words = readFile(p);
+
+        StaticNSpace Nhash = new StaticNSpace(words.length);
+        Nhash.batchInsert(words);
+
+        boolean found1 = Nhash.search("car").getKey();
+        boolean deleted = Nhash.delete("car");
+        Nhash.insert("car");
+        boolean found2 = Nhash.search("car").getKey();
+
+        assertTrue(found1 && deleted && found2);
+    }
+
+    @Test
+    public void NotInTable(){
+        
+        String p = path+"d1.txt";
+        String[] words = readFile(p);
+
+        StaticNSpace Nhash = new StaticNSpace(words.length);
+        Nhash.batchInsert(words);
+        
+        String[] NotinHash = {"Ali","Marwan","Ziad","capital","Mohammed","Keyboard"};
+
+        boolean found = false;
+        for(String s:NotinHash)
+          found = Nhash.search(s).getKey();
+
+        assertFalse(found);
+    }
+
+    @Test
+    public void HTest(){
+        String p = path+"insert_words.txt";
+        String[] words = readFile(p);
+
+        HashSet<String> s = new HashSet<>();
+        s.addAll(Arrays.asList(words));
+
+        StaticNSpace Nhash = new StaticNSpace(words.length);
+        Nhash.batchInsert(words);
+        
+        boolean found = true;
+        for(String w:words){
+            if(s.contains(w) && !Nhash.search(w).getKey())found = false;
+        }
+        
+        assertTrue(found);
+    }
+
+    @Test
+    public void AVLvsNhash(){
+        String p = path+"test7.txt";
+        String[] words = readFile(p);
+
+        long NstartTime = System.currentTimeMillis();
+        StaticNSpace Nhash = new StaticNSpace(words.length);
+        Nhash.batchInsert(words);
+        long NendTime   = System.currentTimeMillis();
+
+        long NtotalTime = NendTime - NstartTime; 
+
+        long AvlstartTime = System.currentTimeMillis();
+        AVL_Tree<String> avltree = new AVL_Tree<>();
+        for(String s:words)avltree.insert(s);
+        long AvlendTime   = System.currentTimeMillis();
+
+        long AvltotalTime = AvlendTime - AvlstartTime;
+        
+        assertTrue(NtotalTime < AvltotalTime);
+    }
+
+    @Test
+    public void RBvsNhash(){
+        String p = path+"test7.txt";
+        String[] words = readFile(p);
+
+        long NstartTime = System.currentTimeMillis();
+        StaticNSpace Nhash = new StaticNSpace(words.length);
+        Nhash.batchInsert(words);
+        long NendTime   = System.currentTimeMillis();
+
+        long NtotalTime = NendTime - NstartTime; 
+
+        long RBstartTime = System.currentTimeMillis();
+        AVL_Tree<String> avltree = new AVL_Tree<>();
+        for(String s:words)avltree.insert(s);
+        long RBendTime   = System.currentTimeMillis();
+
+        long RBtotalTime = RBendTime - RBstartTime;
+        
+        assertTrue(NtotalTime < RBtotalTime);
+    }
+
+    @Test
+    public void AVLvsN2hash(){
+        String p = path+"test7.txt";
+        String[] words = readFile(p);
+
+        long N2startTime = System.currentTimeMillis();
+        NSquareSpaceHash N2hash = new NSquareSpaceHash(words.length);
+        N2hash.batchInsert(words);
+        long N2endTime   = System.currentTimeMillis();
+
+        long N2totalTime = N2endTime - N2startTime; 
+
+        long AvlstartTime = System.currentTimeMillis();
+        AVL_Tree<String> avltree = new AVL_Tree<>();
+        for(String s:words)avltree.insert(s);
+        long AvlendTime   = System.currentTimeMillis();
+
+        long AvltotalTime = AvlendTime - AvlstartTime;
+        
+        assertTrue(N2totalTime < AvltotalTime);
+    }
+
+    @Test
+    public void RBvsN2hash(){
+        String p = path+"test7.txt";
+        String[] words = readFile(p);
+
+        long N2startTime = System.currentTimeMillis();
+        NSquareSpaceHash N2hash = new NSquareSpaceHash(words.length);
+        N2hash.batchInsert(words);
+        long N2endTime   = System.currentTimeMillis();
+
+        long N2totalTime = N2endTime - N2startTime; 
+
+        long RBstartTime = System.currentTimeMillis();
+        AVL_Tree<String> avltree = new AVL_Tree<>();
+        for(String s:words)avltree.insert(s);
+        long RBendTime   = System.currentTimeMillis();
+
+        long RBtotalTime = RBendTime - RBstartTime;
+        
+        assertTrue(N2totalTime < RBtotalTime);
+    }
 
     public static String[] readFile(String filePath) {
         ArrayList<String> stringList = new ArrayList<>();
