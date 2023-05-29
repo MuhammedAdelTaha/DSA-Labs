@@ -1,18 +1,14 @@
 package com.example;
 
-import com.example.SortingALgorithms.RadixSort;
+import com.example.SortingALgorithms.Sort_Array;
 
 public class App 
 {
     public static void main( String[] args )
     {
-        int a[] = {10,27,3,330,4567,200};
+        String filePath = "lab4/files/test1.txt";
+        Sort_Array s = new Sort_Array(filePath);
 
-        RadixSort.Sort(a);
-
-        for (int i = 0; i < a.length; i++) {
-            System.out.print(a[i] + " ");
-        }
-        System.out.println("");
+        s.NonComparisonSort(1);
     }
 }

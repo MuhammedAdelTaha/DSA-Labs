@@ -1,18 +1,26 @@
 package com.example.SortingALgorithms;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 
 public class RadixSort {
 
+    private ArrayList<int[]> intermediateArrays = new ArrayList<>();
     //O(d*(n+K))
-    public static void Sort(int arr[]){
+
+    public RadixSort(int a[]){
+        intermediateArrays.add(a.clone());
+        Sort(a);
+    }
+
+    private void Sort(int arr[]){
 
         int Max = Arrays.stream(arr).max().getAsInt();
 
         for(int pos=1;Max/pos>0;pos*=10) countSort(arr, pos);
     }
 
-    private static void countSort(int arr[],int pos){
+    private void countSort(int arr[],int pos){
 
         int count[] = new int[10];
         int B[] = new int[arr.length];
@@ -32,5 +40,11 @@ public class RadixSort {
         for(int i=0;i<arr.length;i++){
             arr[i] = B[i];
         }
+
+        intermediateArrays.add(arr.clone());
+    }
+
+    public ArrayList<int[]> getIntermediateArrays() {
+        return intermediateArrays;
     }
 }

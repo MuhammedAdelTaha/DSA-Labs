@@ -1,8 +1,16 @@
 package com.example.SortingALgorithms;
 
+import java.util.ArrayList;
+
 public class MergeSort {
 
-    public static void Sort(int arr[], int low, int high) {
+    private ArrayList<int[]> intermediateArrays = new ArrayList<>();
+
+    public MergeSort(int arr[]){
+        Sort(arr,0,arr.length-1);
+    }
+
+    public void Sort(int arr[], int low, int high) {
         int mid;
 
         if (low < high) {
@@ -13,7 +21,7 @@ public class MergeSort {
         }
     }
 
-    private static void merge(int arr[],int low,int mid,int high){
+    private void merge(int arr[],int low,int mid,int high){
         int i = low, l = low, r = mid+1, k;
         int temp[] = new int[arr.length];
        
@@ -45,6 +53,12 @@ public class MergeSort {
         for(k=low; k<=high; k++){
             arr[k]=temp[k];
         }
+
+        intermediateArrays.add(temp);
+    }
+
+    public ArrayList<int[]> getIntermediateArrays() {
+        return intermediateArrays;
     }
 }
 
