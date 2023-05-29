@@ -5,8 +5,10 @@ import java.util.ArrayList;
 public class MergeSort {
 
     private ArrayList<int[]> intermediateArrays = new ArrayList<>();
+    private int intermediate;
 
-    public MergeSort(int arr[]){
+    public MergeSort(int arr[],int inter){
+        intermediate = inter;
         Sort(arr,0,arr.length-1);
     }
 
@@ -54,7 +56,8 @@ public class MergeSort {
             arr[k]=temp[k];
         }
 
-        intermediateArrays.add(temp);
+        if(intermediate == 1)
+            intermediateArrays.add(temp);
     }
 
     public ArrayList<int[]> getIntermediateArrays() {

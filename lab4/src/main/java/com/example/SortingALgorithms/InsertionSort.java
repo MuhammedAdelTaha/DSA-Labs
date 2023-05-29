@@ -5,9 +5,11 @@ import java.util.ArrayList;
 public class InsertionSort {
     
     private ArrayList<int[]> intermediateArrays = new ArrayList<>();
+    private int intermediate;
 
-    public InsertionSort(int a[]){
-        intermediateArrays.add(a.clone());
+    public InsertionSort(int a[],int inter){
+        intermediate = inter;
+        if(inter == 1) intermediateArrays.add(a.clone());
         Sort(a,a.length);
     }
 
@@ -26,7 +28,8 @@ public class InsertionSort {
             // insert the element
             a[pos] = temp;
 
-            intermediateArrays.add(a.clone());
+            if(intermediate == 1)
+                intermediateArrays.add(a.clone());
         }
     }
 
