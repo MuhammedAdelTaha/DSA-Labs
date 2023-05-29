@@ -1,8 +1,17 @@
 package com.example.SortingALgorithms;
 
+import java.util.ArrayList;
+
 public class InsertionSort {
     
-    public static void Sort( int a[], int size )
+    private ArrayList<int[]> intermediateArrays = new ArrayList<>();
+
+    public InsertionSort(int a[]){
+        intermediateArrays.add(a.clone());
+        Sort(a,a.length);
+    }
+
+    public void Sort(int a[], int size)
     {
         int i;
         for( i = 1; i < size; i++ ){
@@ -10,13 +19,18 @@ public class InsertionSort {
             
             // find the insertion location and move all larger elements up
             int pos = i;
-            while (temp < a[pos-1] && pos>0){
+            while (pos>0 && temp < a[pos-1]){
                 a[pos] = a[pos-1];
                 pos--;
             }
-            
             // insert the element
             a[pos] = temp;
+
+            intermediateArrays.add(a.clone());
         }
+    }
+
+    public ArrayList<int[]> getIntermediateArrays() {
+        return intermediateArrays;
     }
 }
