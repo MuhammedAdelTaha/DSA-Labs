@@ -16,7 +16,7 @@ public class Sort_Array {
 
     public void SimpleSort(int interMediate){
         
-        InsertionSort IS = new InsertionSort(arr);
+        InsertionSort IS = new InsertionSort(arr,interMediate);
 
         if(interMediate == 1)PrintInterMediates(IS.getIntermediateArrays());
         else PrintArr();
@@ -24,14 +24,14 @@ public class Sort_Array {
 
     public void EfficientSort(int interMediate){
 
-        MergeSort ms = new MergeSort(arr);
+        MergeSort ms = new MergeSort(arr,interMediate);
 
         if(interMediate == 1)PrintInterMediates(ms.getIntermediateArrays());
         else PrintArr();
     }
 
     public void NonComparisonSort(int interMediate){
-        RadixSort RS = new RadixSort(arr);
+        RadixSort RS = new RadixSort(arr,interMediate);
 
         if(interMediate == 1)PrintInterMediates(RS.getIntermediateArrays());
         else PrintArr();

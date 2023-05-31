@@ -6,10 +6,12 @@ import java.util.Arrays;
 public class RadixSort {
 
     private ArrayList<int[]> intermediateArrays = new ArrayList<>();
+    private int intermediate;
     //O(d*(n+K))
 
-    public RadixSort(int a[]){
-        intermediateArrays.add(a.clone());
+    public RadixSort(int a[],int inter){
+        intermediate = inter;
+        if(inter == 1) intermediateArrays.add(a.clone());
         Sort(a);
     }
 
@@ -41,7 +43,8 @@ public class RadixSort {
             arr[i] = B[i];
         }
 
-        intermediateArrays.add(arr.clone());
+        if(intermediate == 1) 
+            intermediateArrays.add(arr.clone());
     }
 
     public ArrayList<int[]> getIntermediateArrays() {
