@@ -81,12 +81,15 @@ public class MaxHeap<T extends Comparable<T>>{
 
     private void fixDownward(int lastElemIndex) {
 
+        //if there was only one element and we deleted it
         if(lastElemIndex == -1)return;
+
         int index = 0;
         while(index <= lastElemIndex){
             int leftChildIndex = getLeftChild(index);
             int rightChildIndex = getRightChild(index);
 
+            //if there was only 2 elements and we deleted one of them
             if(leftChildIndex > lastElemIndex)break;
 
             int childToSwap = rightChildIndex > lastElemIndex? leftChildIndex 

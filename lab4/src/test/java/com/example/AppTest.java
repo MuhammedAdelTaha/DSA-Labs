@@ -34,6 +34,15 @@ public class AppTest {
         assertEquals(false, mH.isEmpty());
     }
 
+    @Test
+    public void insertExtract() {
+        MaxHeap<Integer> mH = new MaxHeap<>(10);
+        mH.MAX_HEAP_INSERT(10);
+        mH.HEAP_EXTRACT_MAX();
+
+        assertTrue(mH.isEmpty());
+    }
+
     /**
      * worst case for heap sort in when the array is reverse sorted O(nlogn)
      */
