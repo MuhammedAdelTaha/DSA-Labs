@@ -439,6 +439,220 @@ public class AppTest {
         assertTrue(radixTime < mergeTime && mergeTime < insertionTime);
     }
 
+    @Test
+    public void averageTime10() {
+        final int n = 10;
+        final int iterations = 10000;
+        
+        long insertionTime = 0;
+        long mergeTime = 0;
+        long radixTime = 0;
+        
+        for (int k = 0; k < iterations; k++) {
+            int[] insertion = new int[n];
+            int[] merge = new int[n];
+            int[] radix = new int[n];
+
+            for (int i = 0; i < n; i++) {
+                int random = (int)(Math.random() * Integer.MAX_VALUE);
+                insertion[i] = random;
+                merge[i] = random;
+                radix[i] = random;
+            }
+        
+            long iTime = System.currentTimeMillis();
+            new Sort_Array(insertion).SimpleSort(0);
+            iTime = System.currentTimeMillis() - iTime;
+
+            insertionTime += iTime;
+
+            long mTime = System.currentTimeMillis();
+            new Sort_Array(merge).EfficientSort(0);
+            mTime = System.currentTimeMillis() - mTime;
+
+            mergeTime += mTime;
+            
+            long rTime = System.currentTimeMillis();
+            new Sort_Array(radix).NonComparisonSort(0);
+            rTime = System.currentTimeMillis() - rTime;
+            radixTime += rTime;
+        }
+
+        System.out.println("insertion = " + (float)insertionTime / iterations);
+        System.out.println("merge = " + (float)mergeTime / iterations);
+        System.out.println("radix = " + (float)radixTime / iterations);
+    }
+
+    @Test
+    public void averageTime100() {
+        final int n = 100;
+        final int iterations = 10000;
+        
+        long insertionTime = 0;
+        long mergeTime = 0;
+        long radixTime = 0;
+        
+        for (int k = 0; k < iterations; k++) {
+            int[] insertion = new int[n];
+            int[] merge = new int[n];
+            int[] radix = new int[n];
+
+            for (int i = 0; i < n; i++) {
+                int random = (int)(Math.random() * Integer.MAX_VALUE);
+                insertion[i] = random;
+                merge[i] = random;
+                radix[i] = random;
+            }
+        
+            long iTime = System.currentTimeMillis();
+            new Sort_Array(insertion).SimpleSort(0);
+            iTime = System.currentTimeMillis() - iTime;
+            insertionTime += iTime;
+
+            long mTime = System.currentTimeMillis();
+            new Sort_Array(merge).EfficientSort(0);
+            mTime = System.currentTimeMillis() - mTime;
+            mergeTime += mTime;
+            
+            long rTime = System.currentTimeMillis();
+            new Sort_Array(radix).NonComparisonSort(0);
+            rTime = System.currentTimeMillis() - rTime;
+            radixTime += rTime;
+        }
+
+        System.out.println("insertion = " + (float)insertionTime / iterations);
+        System.out.println("merge = " + (float)mergeTime / iterations);
+        System.out.println("radix = " + (float)radixTime / iterations);
+    }
+
+    @Test
+    public void averageTime1000() {
+        final int n = 1000;
+        final int iterations = 10000;
+        
+        long insertionTime = 0;
+        long mergeTime = 0;
+        long radixTime = 0;
+        
+        for (int k = 0; k < iterations; k++) {
+            int[] insertion = new int[n];
+            int[] merge = new int[n];
+            int[] radix = new int[n];
+
+            for (int i = 0; i < n; i++) {
+                int random = (int)(Math.random() * Integer.MAX_VALUE);
+                insertion[i] = random;
+                merge[i] = random;
+                radix[i] = random;
+            }
+        
+            long iTime = System.currentTimeMillis();
+            new Sort_Array(insertion).SimpleSort(0);
+            iTime = System.currentTimeMillis() - iTime;
+            insertionTime += iTime;
+
+            long mTime = System.currentTimeMillis();
+            new Sort_Array(merge).EfficientSort(0);
+            mTime = System.currentTimeMillis() - mTime;
+            mergeTime += mTime;
+            
+            long rTime = System.currentTimeMillis();
+            new Sort_Array(radix).NonComparisonSort(0);
+            rTime = System.currentTimeMillis() - rTime;
+            radixTime += rTime;
+        }
+
+        System.out.println("insertion = " + (float)insertionTime / iterations);
+        System.out.println("merge = " + (float)mergeTime / iterations);
+        System.out.println("radix = " + (float)radixTime / iterations);
+    }
+
+    @Test
+    public void averageTime10000() {
+        final int n = 10000;
+        final int iterations = 10000;
+        
+        long insertionTime = 0;
+        long mergeTime = 0;
+        long radixTime = 0;
+        
+        for (int k = 0; k < iterations; k++) {
+            int[] insertion = new int[n];
+            int[] merge = new int[n];
+            int[] radix = new int[n];
+
+            for (int i = 0; i < n; i++) {
+                int random = (int)(Math.random() * Integer.MAX_VALUE);
+                insertion[i] = random;
+                merge[i] = random;
+                radix[i] = random;
+            }
+        
+            long iTime = System.currentTimeMillis();
+            new Sort_Array(insertion).SimpleSort(0);
+            iTime = System.currentTimeMillis() - iTime;
+            insertionTime += iTime;
+
+            long mTime = System.currentTimeMillis();
+            new Sort_Array(merge).EfficientSort(0);
+            mTime = System.currentTimeMillis() - mTime;
+            mergeTime += mTime;
+            
+            long rTime = System.currentTimeMillis();
+            new Sort_Array(radix).NonComparisonSort(0);
+            rTime = System.currentTimeMillis() - rTime;
+            radixTime += rTime;
+        }
+
+        System.out.println("insertion = " + (float)insertionTime / iterations);
+        System.out.println("merge = " + (float)mergeTime / iterations);
+        System.out.println("radix = " + (float)radixTime / iterations);
+    }
+
+    @Test
+    public void averageTime100000() {
+        final int n = 100000;
+        final int iterations = 10000;
+        
+        long insertionTime = 0;
+        long mergeTime = 0;
+        long radixTime = 0;
+        
+        for (int k = 0; k < iterations; k++) {
+            int[] insertion = new int[n];
+            int[] merge = new int[n];
+            int[] radix = new int[n];
+
+            for (int i = 0; i < n; i++) {
+                int random = (int)(Math.random() * Integer.MAX_VALUE);
+                insertion[i] = random;
+                merge[i] = random;
+                radix[i] = random;
+            }
+        
+            long iTime = System.currentTimeMillis();
+            new Sort_Array(insertion).SimpleSort(0);
+            iTime = System.currentTimeMillis() - iTime;
+
+            insertionTime += iTime;
+
+            long mTime = System.currentTimeMillis();
+            new Sort_Array(merge).EfficientSort(0);
+            mTime = System.currentTimeMillis() - mTime;
+
+            mergeTime += mTime;
+            
+            long rTime = System.currentTimeMillis();
+            new Sort_Array(radix).NonComparisonSort(0);
+            rTime = System.currentTimeMillis() - rTime;
+            radixTime += rTime;
+        }
+
+        System.out.println("insertion = " + (float)insertionTime / iterations);
+        System.out.println("merge = " + (float)mergeTime / iterations);
+        System.out.println("radix = " + (float)radixTime / iterations);
+    }
+
 
     private static void merge(int[] arr, int[] left, int[] right) {
         int i, j;
