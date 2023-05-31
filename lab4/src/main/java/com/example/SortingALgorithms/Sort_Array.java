@@ -23,7 +23,7 @@ public class Sort_Array {
         InsertionSort IS = new InsertionSort(arr,interMediate);
 
         if(interMediate == 1)PrintInterMediates(IS.getIntermediateArrays());
-        // else PrintArr();
+         else PrintArr();
     }
 
     public void EfficientSort(int interMediate){
@@ -31,14 +31,14 @@ public class Sort_Array {
         MergeSort ms = new MergeSort(arr,interMediate);
 
         if(interMediate == 1)PrintInterMediates(ms.getIntermediateArrays());
-        // else PrintArr();
+         else PrintArr();
     }
 
     public void NonComparisonSort(int interMediate){
         RadixSort RS = new RadixSort(arr,interMediate);
 
         if(interMediate == 1)PrintInterMediates(RS.getIntermediateArrays());
-        // else PrintArr();
+         else PrintArr();
     }
 
     private void readFile(String filePath){
