@@ -14,6 +14,10 @@ public class Sort_Array {
         readFile(filePath);
     }
 
+    public Sort_Array(int[] array) {
+        arr = array;
+    }
+
     public void SimpleSort(int interMediate){
         
         InsertionSort IS = new InsertionSort(arr,interMediate);
